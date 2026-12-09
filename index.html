@@ -172,6 +172,39 @@
         </div>
     </div>
 
+    <!-- Edit Doctor Info Modal -->
+    <div id="edit-doctor-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Doctor Info</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="edit-doctor-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-doctor-name">Doctor Name:</label>
+                            <input type="text" id="edit-doctor-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-doctor-dept">Department:</label>
+                            <input type="text" id="edit-doctor-dept" list="department-options" required>
+                            <datalist id="department-options"></datalist>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Chambers:</label>
+                        <p id="edit-doctor-chambers" class="form-note"></p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                        <button type="button" class="btn-secondary" id="cancel-edit-doctor">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Schedule Editor Modal -->
     <div id="schedule-modal" class="modal hidden">
         <div class="modal-content large">

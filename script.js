@@ -106,6 +106,8 @@ class DoctorManagementSystem {
         document.getElementById('view-all-btn').addEventListener('click', () => this.viewAllDoctors());
         document.getElementById('add-doctor-form').addEventListener('submit', (e) => this.handleAddDoctor(e));
         document.getElementById('cancel-add-doctor').addEventListener('click', () => this.hideModal('add-doctor-modal'));
+        document.getElementById('edit-doctor-form').addEventListener('submit', (e) => this.handleEditDoctor(e));
+        document.getElementById('cancel-edit-doctor').addEventListener('click', () => this.hideModal('edit-doctor-modal'));
 
         // Filters and search
         document.getElementById('search').addEventListener('click', () => this.searchDoctors());
@@ -354,6 +356,63 @@ class DoctorManagementSystem {
         this.displayDoctors(this.getChamberDoctors());
         if (await this.saveData()) {
             this.showSuccess(`Doctor ${name} added successfully`);
+        }
+    }
+
+    /** True when the logged-in admin may change this doctor (the doctor works at the admin's chamber). */
+    canEditDoctor(doctor) {
+        return this.currentUser === 'admin' && this.getChambers(doctor).includes(this.currentAdminChamber);
+    }
+
+    showEditInfoModal(doctorId) {
+        const doctor = this.doctorsData.find(d => d.id === doctorId);
+        if (!doctor || !this.canEditDoctor(doctor)) return;
+
+        this.editingDoctorId = doctorId;
+        document.getElementById('edit-doctor-name').value = doctor.name;
+        document.getElementById('edit-doctor-dept').value = doctor.department || '';
+        document.getElementById('edit-doctor-chambers').textContent = this.getChambers(doctor).join(', ');
+
+        // Suggest existing departments so a typo does not create a new one
+        const departments = [...new Set(this.doctorsData.map(d => d.department).filter(Boolean))].sort();
+        const datalist = document.getElementById('department-options');
+        datalist.innerHTML = '';
+        departments.forEach(department => {
+            const option = document.createElement('option');
+            option.value = department;
+            datalist.appendChild(option);
+        });
+
+        this.showModal('edit-doctor-modal');
+    }
+
+    async handleEditDoctor(e) {
+        e.preventDefault();
+        const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
+        if (!doctor || !this.canEditDoctor(doctor)) return;
+
+        const name = document.getElementById('edit-doctor-name').value.trim().replace(/\s+/g, ' ');
+        // Departments are stored in capitals, e.g. "MEDICINE"
+        const department = document.getElementById('edit-doctor-dept').value.trim().replace(/\s+/g, ' ').toUpperCase();
+        if (!name || !department) {
+            this.showError('Please enter both name and department');
+            return;
+        }
+
+        // Filters and search find doctors by name, so names must stay unique
+        const sameName = this.doctorsData.find(d => d.id !== doctor.id && d.name.toLowerCase() === name.toLowerCase());
+        if (sameName) {
+            this.showError(`Another doctor is already called ${sameName.name}`);
+            return;
+        }
+
+        doctor.name = name;
+        doctor.department = department;
+        this.hideModal('edit-doctor-modal');
+        this.updateFilterOptions(); // names and departments in the filters may have changed
+        this.displayDoctors(this.getChamberDoctors());
+        if (await this.saveData()) {
+            this.showSuccess(`Doctor ${name} updated successfully`);
         }
     }
 
@@ -854,6 +913,7 @@ class DoctorManagementSystem {
                 </div>
                 ${canEdit ? `
                     <div class="doctor-actions">
+                        <button class="btn-info" onclick="doctorSystem.showEditInfoModal(${doctor.id})">Edit Info</button>
                         <button class="btn-primary" onclick="doctorSystem.editDoctor(${doctor.id})">Edit Schedule</button>
                         <button class="btn-danger" onclick="doctorSystem.deleteDoctor(${doctor.id})">Delete</button>
                     </div>
