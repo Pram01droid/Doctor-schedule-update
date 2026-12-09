@@ -6,6 +6,15 @@
 // Week order, used for sorting days in filters and schedules
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+// Time filter choices, in display order. Hours are minutes from midnight: [start, end)
+const TIME_PERIODS = [
+    { name: 'Morning', start: 0, end: 12 * 60 },          // before 12 PM
+    { name: 'Afternoon', start: 12 * 60, end: 17 * 60 },  // 12 PM - 5 PM
+    { name: 'Evening', start: 17 * 60, end: 24 * 60 }     // 5 PM onwards
+];
+const ON_APPOINTMENT = 'On appointment';
+const TIME_FILTER_OPTIONS = [...TIME_PERIODS.map(period => period.name), ON_APPOINTMENT];
+
 class DoctorManagementSystem {
     constructor() {
         this.doctorsData = [];
@@ -207,26 +216,91 @@ class DoctorManagementSystem {
         return (doctor.chambers || []).filter(Boolean);
     }
 
-    /** Current values of the four filter dropdowns. */
+    /**
+     * Reads a written time such as "9.00 AM", "11 AM - 1PM", "12.00 Noon" or "17:00"
+     * and returns { start, end } in minutes from midnight, or null if it has no clock time.
+     * A single time counts only at its start (end = start + 1 minute).
+     */
+    parseTimeRange(text) {
+        const pattern = /(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm|noon)?/gi;
+        const parts = [...text.matchAll(pattern)].slice(0, 2).map(match => ({
+            hour: parseInt(match[1], 10),
+            minute: match[2] ? parseInt(match[2], 10) : 0,
+            meridiem: (match[3] || '').toLowerCase(),
+            is24Hour: !match[3] && text.includes(':')
+        }));
+        if (parts.length === 0) return null;
+
+        // "12 - 1.30 PM": a part without AM/PM takes it from the part after it
+        if (parts.length === 2 && !parts[0].meridiem) parts[0].meridiem = parts[1].meridiem;
+
+        const toMinutes = ({ hour, minute, meridiem, is24Hour }) => {
+            if (meridiem === 'noon') return 12 * 60 + minute;
+            if (meridiem === 'pm' && hour < 12) hour += 12;
+            if (meridiem === 'am' && hour === 12) hour = 0;
+            if (!meridiem && !is24Hour) return null; // a bare number, not a time
+            return hour * 60 + minute;
+        };
+        const start = toMinutes(parts[0]);
+        if (start === null || start >= 24 * 60) return null;
+        const end = parts[1] ? toMinutes(parts[1]) : null;
+        return { start, end: end !== null && end > start ? end : start + 1 };
+    }
+
+    /** Time filter choices that one written time falls in, e.g. "11 AM - 1PM" -> Morning, Afternoon. */
+    getTimePeriods(text) {
+        const periods = new Set();
+        const lower = text.toLowerCase();
+        if (lower.includes('appoin')) periods.add(ON_APPOINTMENT);
+        TIME_PERIODS.forEach(period => {
+            if (lower.includes(period.name.toLowerCase())) periods.add(period.name);
+        });
+        const range = this.parseTimeRange(text);
+        if (range) {
+            TIME_PERIODS.forEach(period => {
+                if (range.start < period.end && range.end > period.start) periods.add(period.name);
+            });
+        }
+        return periods;
+    }
+
+    /** True when any of a schedule entry's times falls in the chosen time filter. */
+    entryMatchesTime(entry, time) {
+        return entry.time.some(text => this.getTimePeriods(text).has(time));
+    }
+
+    /**
+     * Schedule entries matching the given chamber, day and time (each optional).
+     * Used so that chamber, day and time filters all match the same entry.
+     */
+    getMatchingEntries(doctor, { chamber = '', day = '', time = '' }) {
+        return this.getSchedule(doctor, chamber).filter(entry =>
+            (!day || entry.day === day) && (!time || this.entryMatchesTime(entry, time))
+        );
+    }
+
+    /** Current values of the five filter dropdowns. */
     getFilterValues() {
         return {
             department: $('#department').val() || '',
             doctorName: $('#doctor').val() || '',
             chamber: $('#chamber').val() || '',
-            day: $('#day-filter').val() || ''
+            day: $('#day-filter').val() || '',
+            time: $('#time-filter').val() || ''
         };
     }
 
     /**
      * True when the doctor passes every active filter.
-     * Chamber and day must match the same schedule entry, so
-     * "Monday + Inja Pharmacy" only finds doctors who are at Inja Pharmacy on Monday.
+     * Chamber, day and time must match the same schedule entry, so
+     * "Monday + Inja Pharmacy + Morning" only finds doctors who are at
+     * Inja Pharmacy on Monday morning.
      */
-    matchesFilters(doctor, { department, doctorName, chamber, day }) {
+    matchesFilters(doctor, { department, doctorName, chamber, day, time }) {
         if (department && doctor.department !== department) return false;
         if (doctorName && doctor.name !== doctorName) return false;
-        if (chamber && !(doctor.chambers || []).includes(chamber)) return false;
-        if (day && !this.getSchedule(doctor, chamber).some(entry => entry.day === day)) return false;
+        if (chamber && !this.getChambers(doctor).includes(chamber)) return false;
+        if ((day || time) && this.getMatchingEntries(doctor, { chamber, day, time }).length === 0) return false;
         return true;
     }
 
@@ -393,7 +467,9 @@ class DoctorManagementSystem {
         const doctorSelect = document.getElementById('doctor');
         const chamberSelect = document.getElementById('chamber');
         const daySelect = document.getElementById('day-filter');
+        const timeSelect = document.getElementById('time-filter');
         
+        if (timeSelect) timeSelect.value = '';
         if (deptSelect) deptSelect.value = '';
         if (doctorSelect) doctorSelect.value = '';
         if (chamberSelect) chamberSelect.value = '';
@@ -414,12 +490,14 @@ class DoctorManagementSystem {
         $('#doctor').off('change.select2');
         $('#chamber').off('change.select2');
         $('#day-filter').off('change.select2');
+        $('#time-filter').off('change.select2');
         
         // Also listen to native change events as fallback
         $('#department').off('change');
         $('#doctor').off('change');
         $('#chamber').off('change');
         $('#day-filter').off('change');
+        $('#time-filter').off('change');
         
         // Bind new handlers
         $('#department').on('change.select2 change', () => {
@@ -445,6 +523,12 @@ class DoctorManagementSystem {
                 this.updateFilterOptions('day');
             }
         });
+
+        $('#time-filter').on('change.select2 change', () => {
+            if (!this.updatingFilters) {
+                this.updateFilterOptions('time');
+            }
+        });
     }
 
     updateFilterOptions(changedFilter = null) {
@@ -455,6 +539,7 @@ class DoctorManagementSystem {
         const doctorValue = $('#doctor').val() || '';
         const chamberValue = $('#chamber').val() || '';
         const dayValue = $('#day-filter').val() || '';
+        const timeValue = $('#time-filter').val() || '';
         
 
         // Get base dataset (admin sees only their chamber doctors, patient sees all)
@@ -472,6 +557,7 @@ class DoctorManagementSystem {
         const availableDoctors = new Map();
         const availableChambers = new Set();
         const availableDays = new Set();
+        const availableTimes = new Set();
 
         // Keep the doctors that match every active filter
         const filters = this.getFilterValues();
@@ -486,15 +572,23 @@ class DoctorManagementSystem {
             // Add all doctor names from filtered doctors
             availableDoctors.set(doctor.name, doctor.department);
 
-            // Chambers: with a day chosen, only chambers the doctor visits on that day
-            this.getChambers(doctor).forEach(chamber => {
-                if (!dayValue || this.getSchedule(doctor, chamber).some(entry => entry.day === dayValue)) {
-                    availableChambers.add(chamber);
-                }
-            });
+            // Each list offers only choices that still match the other active filters
+            // Chambers: with a day or time chosen, only chambers the doctor is at then
+            if (dayValue || timeValue) {
+                this.getMatchingEntries(doctor, { day: dayValue, time: timeValue })
+                    .forEach(entry => availableChambers.add(entry.chamber));
+            } else {
+                this.getChambers(doctor).forEach(chamber => availableChambers.add(chamber));
+            }
 
-            // Days: with a chamber chosen, only days the doctor is at that chamber
-            this.getSchedule(doctor, chamberValue).forEach(entry => availableDays.add(entry.day));
+            // Days: limited by the chosen chamber and time
+            this.getMatchingEntries(doctor, { chamber: chamberValue, time: timeValue })
+                .forEach(entry => availableDays.add(entry.day));
+
+            // Times: limited by the chosen chamber and day
+            this.getMatchingEntries(doctor, { chamber: chamberValue, day: dayValue })
+                .forEach(entry => entry.time.forEach(text =>
+                    this.getTimePeriods(text).forEach(period => availableTimes.add(period))));
         });
 
         // If filter was cleared, reset dependent filters
@@ -516,17 +610,19 @@ class DoctorManagementSystem {
         const doctorValueToUse = availableDoctors.has(doctorValue) ? doctorValue : '';
         const chamberValueToUse = availableChambers.has(chamberValue) ? chamberValue : '';
         const dayValueToUse = availableDays.has(dayValue) ? dayValue : '';
+        const timeValueToUse = availableTimes.has(timeValue) ? timeValue : '';
 
         this.populateDropdown('department', [...availableDepartments].sort(), deptValueToUse);
         this.populateDropdown('doctor', [...availableDoctors.keys()].sort(), doctorValueToUse);
         this.populateDropdown('chamber', [...availableChambers].sort(), chamberValueToUse);
         this.populateDropdown('day-filter', [...availableDays].sort((a, b) => DAYS.indexOf(a) - DAYS.indexOf(b)), dayValueToUse);
+        this.populateDropdown('time-filter', TIME_FILTER_OPTIONS.filter(option => availableTimes.has(option)), timeValueToUse);
 
         // Update sidebar when filters change (but only if we're not in the middle of an update)
         if (changedFilter) {
             // Only update sidebar if at least one filter is active
             const current = this.getFilterValues();
-            if (current.department || current.doctorName || current.chamber || current.day) {
+            if (current.department || current.doctorName || current.chamber || current.day || current.time) {
                 const sidebarFilteredDoctors = baseDoctors.filter(doctor => this.matchesFilters(doctor, current));
                 this.updateChamberSidebar(sidebarFilteredDoctors);
             } else {
@@ -564,7 +660,8 @@ class DoctorManagementSystem {
             'department': 'Department',
             'doctor': 'Doctor',
             'chamber': 'Chamber',
-            'day-filter': 'Day'
+            'day-filter': 'Day',
+            'time-filter': 'Time'
         };
         const label = labels[selectId] || selectId;
         
@@ -606,11 +703,12 @@ class DoctorManagementSystem {
         });
         
         // Reattach event listeners after Select2 reinitialization
-        if (selectId === 'department' || selectId === 'doctor' || selectId === 'chamber' || selectId === 'day-filter') {
+        const filterNames = { 'day-filter': 'day', 'time-filter': 'time' };
+        if (['department', 'doctor', 'chamber', 'day-filter', 'time-filter'].includes(selectId)) {
             $(select).off('change.select2 change');
             $(select).on('change.select2 change', () => {
                 if (!this.updatingFilters) {
-                    this.updateFilterOptions(selectId === 'day-filter' ? 'day' : selectId);
+                    this.updateFilterOptions(filterNames[selectId] || selectId);
                 }
             });
         }
@@ -703,6 +801,7 @@ class DoctorManagementSystem {
         $('#doctor').val('').trigger('change.select2');
         $('#chamber').val('').trigger('change.select2');
         $('#day-filter').val('').trigger('change.select2');
+        $('#time-filter').val('').trigger('change.select2');
         this.searchDoctors();
         this.updateChamberSidebar(); // Show all chambers when filters are cleared
     }
