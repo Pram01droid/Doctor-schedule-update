@@ -873,7 +873,8 @@ class DoctorManagementSystem {
 
     formatAvailabilityByDay(doctor) {
         if (!doctor.weekavailability || doctor.weekavailability.length === 0) {
-            return 'No schedule set';
+            // A doctor with no fixed days may carry a note such as "On appointment"
+            return doctor.note || 'No schedule set';
         }
         return doctor.weekavailability
             .map(slot => `${slot.day}: ${this.formatTimeArray(slot.time)}`)

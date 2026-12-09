@@ -45,9 +45,9 @@
           ]
         },
         {
-          "day": "On",
+          "day": "Tuesday",
           "time": [
-            "appointment Tuesday"
+            "On appointment"
           ]
         },
         {
@@ -137,25 +137,56 @@
         {
           "day": "Thursday",
           "time": [
-            "8.00 AM - 9.00 AM"
-          ]
-        },
-        {
-          "day": "12.00",
-          "time": [
-            "Noon - 1.00 PM"
+            "8.00 AM - 9.00 AM",
+            "12.00 Noon - 1.00 PM"
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Thursday"
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Thursday 9.00 AM TO 10.00 AM"
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM - 10.00 AM"
           ]
         },
         {
@@ -185,9 +216,9 @@
           ]
         },
         {
-          "day": "On",
+          "day": "Tuesday",
           "time": [
-            "appointment Tuesday"
+            "On appointment"
           ]
         },
         {
@@ -277,25 +308,56 @@
         {
           "day": "Thursday",
           "time": [
-            "8.00 AM - 9.00 AM"
-          ]
-        },
-        {
-          "day": "12.00",
-          "time": [
-            "Noon - 1.00 PM"
+            "8.00 AM - 9.00 AM",
+            "12.00 Noon - 1.00 PM"
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Thursday"
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Thursday 9.00 AM TO 10.00 AM"
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "9.00 AM - 10.00 AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM - 10.00 AM"
           ]
         },
         {
@@ -1014,9 +1076,39 @@
       ],
       "weekavailability": [
         {
-          "day": "Everyday",
+          "day": "Monday",
           "time": [
-            "except Tuesday"
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            ""
           ]
         },
         {
@@ -1028,9 +1120,39 @@
       ],
       "defaultavailability": [
         {
-          "day": "Everyday",
+          "day": "Monday",
           "time": [
-            "except Tuesday"
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            ""
           ]
         },
         {
@@ -1221,7 +1343,7 @@
           ]
         },
         {
-          "day": "Wedneday",
+          "day": "Wednesday",
           "time": [
             "11 AM - 1PM"
           ]
@@ -1289,7 +1411,7 @@
           ]
         },
         {
-          "day": "Wedneday",
+          "day": "Wednesday",
           "time": [
             "11 AM - 1PM"
           ]
@@ -1582,19 +1704,53 @@
         {
           "day": "Tuesday",
           "time": [
-            "to Friday 9.00 AM"
+            "9.00 AM",
+            "4.00 PM"
           ]
         },
         {
-          "day": "4.00",
+          "day": "Wednesday",
           "time": [
-            "PM"
+            "9.00 AM",
+            "4.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM",
+            "4.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM",
+            "4.00 PM"
           ]
         },
         {
           "day": "Tuesday",
           "time": [
-            "to Friday"
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
           ]
         },
         {
@@ -1638,19 +1794,53 @@
         {
           "day": "Tuesday",
           "time": [
-            "to Friday 9.00 AM"
+            "9.00 AM",
+            "4.00 PM"
           ]
         },
         {
-          "day": "4.00",
+          "day": "Wednesday",
           "time": [
-            "PM"
+            "9.00 AM",
+            "4.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM",
+            "4.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM",
+            "4.00 PM"
           ]
         },
         {
           "day": "Tuesday",
           "time": [
-            "to Friday"
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
           ]
         },
         {
@@ -1764,12 +1954,6 @@
           ]
         },
         {
-          "day": "??",
-          "time": [
-            ""
-          ]
-        },
-        {
           "day": "Wednesday",
           "time": [
             ""
@@ -1844,12 +2028,6 @@
           ]
         },
         {
-          "day": "??",
-          "time": [
-            ""
-          ]
-        },
-        {
           "day": "Wednesday",
           "time": [
             ""
@@ -1899,7 +2077,7 @@
           ]
         },
         {
-          "day": "Wednesdayday",
+          "day": "Wednesday",
           "time": [
             ""
           ]
@@ -1926,12 +2104,6 @@
           "day": "Saturday",
           "time": [
             "3.00 PM"
-          ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
           ]
         }
       ],
@@ -1955,7 +2127,7 @@
           ]
         },
         {
-          "day": "Wednesdayday",
+          "day": "Wednesday",
           "time": [
             ""
           ]
@@ -1982,12 +2154,6 @@
           "day": "Saturday",
           "time": [
             "3.00 PM"
-          ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
           ]
         }
       ]
@@ -2207,29 +2373,103 @@
       ],
       "weekavailability": [
         {
-          "day": "ALL",
+          "day": "Monday",
           "time": [
-            "DAY 7 AM - 9 AM"
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
           ]
         },
         {
-          "day": "6",
+          "day": "Tuesday",
           "time": [
-            "PM - 8 PM"
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
           ]
         }
       ],
       "defaultavailability": [
         {
-          "day": "ALL",
+          "day": "Monday",
           "time": [
-            "DAY 7 AM - 9 AM"
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
           ]
         },
         {
-          "day": "6",
+          "day": "Tuesday",
           "time": [
-            "PM - 8 PM"
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "7 AM - 9 AM",
+            "6 PM - 8 PM"
           ]
         }
       ]
@@ -2241,22 +2481,9 @@
       "chambers": [
         "Health Point Nursing Home (Prabir Hazra)"
       ],
-      "weekavailability": [
-        {
-          "day": "On",
-          "time": [
-            "Appointment"
-          ]
-        }
-      ],
-      "defaultavailability": [
-        {
-          "day": "On",
-          "time": [
-            "Appointment"
-          ]
-        }
-      ]
+      "weekavailability": [],
+      "defaultavailability": [],
+      "note": "On appointment"
     },
     {
       "id": 36,
@@ -2294,12 +2521,6 @@
           ]
         },
         {
-          "day": "????",
-          "time": [
-            ""
-          ]
-        },
-        {
           "day": "Sunday",
           "time": [
             "2.30 PM"
@@ -2329,12 +2550,6 @@
           "day": "Friday",
           "time": [
             "5 PM"
-          ]
-        },
-        {
-          "day": "????",
-          "time": [
-            ""
           ]
         },
         {
@@ -2607,9 +2822,39 @@
           ]
         },
         {
-          "day": "From",
+          "day": "Sunday",
           "time": [
-            "Sunday to Friday"
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
           ]
         }
       ],
@@ -2621,9 +2866,39 @@
           ]
         },
         {
-          "day": "From",
+          "day": "Sunday",
           "time": [
-            "Sunday to Friday"
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
           ]
         }
       ]
@@ -2696,15 +2971,52 @@
           ]
         },
         {
-          "day": "Everyday",
+          "day": "Monday",
           "time": [
-            "10.00 AM - 12.00 Noon"
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
           ]
         },
         {
-          "day": "Afternoon",
+          "day": "Tuesday",
           "time": [
-            "on appointment"
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
           ]
         },
         {
@@ -2734,15 +3046,52 @@
           ]
         },
         {
-          "day": "Everyday",
+          "day": "Monday",
           "time": [
-            "10.00 AM - 12.00 Noon"
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
           ]
         },
         {
-          "day": "Afternoon",
+          "day": "Tuesday",
           "time": [
-            "on appointment"
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "10.00 AM - 12.00 Noon",
+            "Afternoon (on appointment)"
           ]
         },
         {
@@ -3132,13 +3481,73 @@
         {
           "day": "Monday",
           "time": [
-            "to Saturday 11.00 AM - 2.00 PM"
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Saturday 11.00 AM - 2.00 PM"
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
           ]
         },
         {
@@ -3169,12 +3578,6 @@
           "day": "Saturday",
           "time": [
             "11.00 AM - 2.00 PM"
-          ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
           ]
         }
       ],
@@ -3206,13 +3609,73 @@
         {
           "day": "Monday",
           "time": [
-            "to Saturday 11.00 AM - 2.00 PM"
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
           ]
         },
         {
           "day": "Monday",
           "time": [
-            "to Saturday 11.00 AM - 2.00 PM"
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
           ]
         },
         {
@@ -3243,12 +3706,6 @@
           "day": "Saturday",
           "time": [
             "11.00 AM - 2.00 PM"
-          ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
           ]
         }
       ]
@@ -3298,7 +3755,7 @@
       ],
       "weekavailability": [
         {
-          "day": "Wenesday",
+          "day": "Wednesday",
           "time": [
             ""
           ]
@@ -3312,7 +3769,7 @@
       ],
       "defaultavailability": [
         {
-          "day": "Wenesday",
+          "day": "Wednesday",
           "time": [
             ""
           ]
@@ -3702,12 +4159,6 @@
           "time": [
             ""
           ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
-          ]
         }
       ],
       "defaultavailability": [
@@ -3779,12 +4230,6 @@
         },
         {
           "day": "Saturday",
-          "time": [
-            ""
-          ]
-        },
-        {
-          "day": "??",
           "time": [
             ""
           ]
@@ -3855,12 +4300,6 @@
           "time": [
             "9.00 AM"
           ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
-          ]
         }
       ],
       "defaultavailability": [
@@ -3917,12 +4356,6 @@
           "time": [
             "9.00 AM"
           ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
-          ]
         }
       ]
     },
@@ -3971,12 +4404,6 @@
           "time": [
             ""
           ]
-        },
-        {
-          "day": "??",
-          "time": [
-            ""
-          ]
         }
       ],
       "defaultavailability": [
@@ -4012,12 +4439,6 @@
         },
         {
           "day": "Friday",
-          "time": [
-            ""
-          ]
-        },
-        {
-          "day": "??",
           "time": [
             ""
           ]
