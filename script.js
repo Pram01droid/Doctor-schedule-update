@@ -13,9 +13,10 @@ class DoctorManagementSystem {
         this.updatingFilters = false; // Flag to prevent recursive updates
         
         // Admin credentials (in real app, this would be server-side)
+        // Keys must match chamber names in output.json exactly
         this.adminCredentials = {
-            'Health Point Nursing Home (P. Hazra)': 'admin123',
-            'Modern Jangipara': 'admin456',
+            'Health Point Nursing Home (Prabir Hazra)': 'admin123',
+            'Modern, Jangipara': 'admin456',
             'RCC Medical Center': 'admin789'
         };
         
