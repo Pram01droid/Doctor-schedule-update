@@ -1809,7 +1809,21 @@
           "chamber": "Arogya Nursing Home, Champadanga",
           "day": "Tuesday",
           "time": [
-            "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
+            "5.00 PM"
+          ]
+        },
+        {
+          "chamber": "Arogya Nursing Home, Champadanga",
+          "day": "Wednesday",
+          "time": [
+            "5.00 PM"
+          ]
+        },
+        {
+          "chamber": "Arogya Nursing Home, Champadanga",
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
           ]
         }
       ],
@@ -1818,7 +1832,21 @@
           "chamber": "Arogya Nursing Home, Champadanga",
           "day": "Tuesday",
           "time": [
-            "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
+            "5.00 PM"
+          ]
+        },
+        {
+          "chamber": "Arogya Nursing Home, Champadanga",
+          "day": "Wednesday",
+          "time": [
+            "5.00 PM"
+          ]
+        },
+        {
+          "chamber": "Arogya Nursing Home, Champadanga",
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
           ]
         }
       ]
@@ -3824,7 +3852,14 @@
           "chamber": "Jeevandeep Medical, Udaynarayanpur",
           "day": "Tuesday",
           "time": [
-            "Wednesay"
+            ""
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            ""
           ]
         },
         {
@@ -3840,7 +3875,14 @@
           "chamber": "Jeevandeep Medical, Udaynarayanpur",
           "day": "Tuesday",
           "time": [
-            "Wednesay"
+            ""
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            ""
           ]
         },
         {
