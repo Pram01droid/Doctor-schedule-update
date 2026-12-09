@@ -10,6 +10,7 @@ class DoctorManagementSystem {
         this.currentUser = null;
         this.currentAdminChamber = null;
         this.editingDoctorId = null;
+        this.scheduleDraft = []; // copy edited in the schedule pop-up until Save
         this.updatingFilters = false; // Flag to prevent recursive updates
         
         // Admin credentials (in real app, this would be server-side)
@@ -28,7 +29,7 @@ class DoctorManagementSystem {
             await this.loadData();
             this.setupEventListeners();
             this.showLoginSection();
-            this.startAvailabilityReset();
+            // The weekly Sunday 23:55 reset runs in server.py
         } catch (error) {
             console.error('Error initializing system:', error);
             this.showError('Failed to load system data');
@@ -45,6 +46,26 @@ class DoctorManagementSystem {
         } catch (error) {
             console.error('Error loading data:', error);
             throw error;
+        }
+    }
+
+    /**
+     * Writes the current doctors and chambers back to output.json through server.py.
+     * Returns true when the file was saved.
+     */
+    async saveData() {
+        try {
+            const response = await fetch('/api/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ doctors: this.doctorsData, chambers: this.chambersData })
+            });
+            if (!response.ok) throw new Error(`Server replied ${response.status}`);
+            return true;
+        } catch (error) {
+            console.error('Error saving data:', error);
+            this.showError('Could not save to output.json. Is server.py running? Changes are only on this page.');
+            return false;
         }
     }
 
@@ -219,7 +240,9 @@ class DoctorManagementSystem {
         this.doctorsData.push(newDoctor);
         this.hideModal('add-doctor-modal');
         this.displayDoctors(this.getChamberDoctors());
-        this.showSuccess(`Doctor ${name} added successfully`);
+        if (await this.saveData()) {
+            this.showSuccess(`Doctor ${name} added successfully`);
+        }
     }
 
     editDoctor(doctorId) {
@@ -227,33 +250,37 @@ class DoctorManagementSystem {
         if (!doctor) return;
 
         this.editingDoctorId = doctorId;
+        // Edit a copy so Cancel throws the changes away
+        this.scheduleDraft = JSON.parse(JSON.stringify(doctor.weekavailability || []));
         document.getElementById('schedule-modal-title').textContent = `Edit Schedule - ${doctor.name}`;
-        this.populateScheduleEditor(doctor);
+        this.populateScheduleEditor();
         this.showModal('schedule-modal');
     }
 
-    deleteDoctor(doctorId) {
+    async deleteDoctor(doctorId) {
         const doctor = this.doctorsData.find(d => d.id === doctorId);
         if (!doctor) return;
 
         if (confirm(`Are you sure you want to delete ${doctor.name}?`)) {
             this.doctorsData = this.doctorsData.filter(d => d.id !== doctorId);
             this.displayDoctors(this.getChamberDoctors());
-            this.showSuccess(`Doctor ${doctor.name} deleted successfully`);
+            if (await this.saveData()) {
+                this.showSuccess(`Doctor ${doctor.name} deleted successfully`);
+            }
         }
     }
 
-    // Schedule Management
-    populateScheduleEditor(doctor) {
+    // Schedule Management (works on this.scheduleDraft until Save)
+    populateScheduleEditor() {
         const scheduleList = document.getElementById('schedule-list');
         scheduleList.innerHTML = '';
 
-        if (!doctor.weekavailability || doctor.weekavailability.length === 0) {
+        if (this.scheduleDraft.length === 0) {
             scheduleList.innerHTML = '<p class="text-center">No schedule set</p>';
             return;
         }
 
-        doctor.weekavailability.forEach((schedule, index) => {
+        this.scheduleDraft.forEach((schedule, index) => {
             const scheduleItem = document.createElement('div');
             scheduleItem.className = 'schedule-item';
             scheduleItem.innerHTML = `
@@ -268,11 +295,8 @@ class DoctorManagementSystem {
     }
 
     removeScheduleItem(index) {
-        const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
-        if (doctor && doctor.weekavailability) {
-            doctor.weekavailability.splice(index, 1);
-            this.populateScheduleEditor(doctor);
-        }
+        this.scheduleDraft.splice(index, 1);
+        this.populateScheduleEditor();
     }
 
     addScheduleItem() {
@@ -284,48 +308,37 @@ class DoctorManagementSystem {
             return;
         }
 
-        const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
-        if (!doctor) return;
-
-        if (!doctor.weekavailability) {
-            doctor.weekavailability = [];
-        }
-
-        // Check if day already exists
-        const existingDayIndex = doctor.weekavailability.findIndex(s => s.day === day);
-        if (existingDayIndex >= 0) {
-            // Add time to existing day
-            if (!doctor.weekavailability[existingDayIndex].time.includes(time)) {
-                doctor.weekavailability[existingDayIndex].time.push(time);
+        // Add the time to an existing day, or create the day
+        const existingDay = this.scheduleDraft.find(s => s.day === day);
+        if (existingDay) {
+            if (!existingDay.time.includes(time)) {
+                existingDay.time.push(time);
             }
         } else {
-            // Create new day
-            doctor.weekavailability.push({
-                day: day,
-                time: [time]
-            });
+            this.scheduleDraft.push({ day: day, time: [time] });
         }
 
         // Sort by day
-        doctor.weekavailability.sort((a, b) => {
-            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-            return days.indexOf(a.day) - days.indexOf(b.day);
-        });
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        this.scheduleDraft.sort((a, b) => days.indexOf(a.day) - days.indexOf(b.day));
 
-        this.populateScheduleEditor(doctor);
+        this.populateScheduleEditor();
         
         // Clear form
         document.getElementById('new-schedule-day').value = '';
         document.getElementById('new-schedule-time').value = '';
     }
 
-    saveSchedule() {
+    async saveSchedule() {
         const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
-        if (doctor) {
-            // Update defaultavailability to match weekavailability
-            doctor.defaultavailability = JSON.parse(JSON.stringify(doctor.weekavailability));
-            this.hideModal('schedule-modal');
-            this.displayDoctors(this.getChamberDoctors());
+        if (!doctor) return;
+
+        // The saved schedule becomes both this week's and the default
+        doctor.weekavailability = JSON.parse(JSON.stringify(this.scheduleDraft));
+        doctor.defaultavailability = JSON.parse(JSON.stringify(this.scheduleDraft));
+        this.hideModal('schedule-modal');
+        this.displayDoctors(this.getChamberDoctors());
+        if (await this.saveData()) {
             this.showSuccess('Schedule updated successfully');
         }
     }
@@ -865,26 +878,6 @@ class DoctorManagementSystem {
         return doctor.weekavailability
             .map(slot => `${slot.day}: ${this.formatTimeArray(slot.time)}`)
             .join(' | ');
-    }
-
-    // Availability Reset System
-    startAvailabilityReset() {
-        // Check every minute for Sunday 23:55
-        setInterval(() => {
-            this.checkAndResetAvailability();
-        }, 60000);
-    }
-
-    checkAndResetAvailability() {
-        const now = new Date();
-        if (now.getDay() === 0 && now.getHours() === 23 && now.getMinutes() >= 55) {
-            this.doctorsData.forEach(doctor => {
-                if (doctor.defaultavailability && doctor.defaultavailability.length > 0) {
-                    doctor.weekavailability = JSON.parse(JSON.stringify(doctor.defaultavailability));
-                }
-            });
-            console.log('Doctor availability reset to default for new week');
-        }
     }
 
     // Modal Management
