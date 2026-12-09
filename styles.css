@@ -677,3 +677,19 @@ input:focus, select:focus {
     font-weight: normal;
     font-size: 0.9rem;
 }
+
+/* New time typed in place in the schedule pop-up */
+.inline-schedule-form {
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    border-color: var(--primary-color);
+}
+
+.inline-schedule-form select,
+.inline-schedule-form input {
+    flex: 1;
+}
+
+#add-schedule-btn {
+    margin-top: 0.75rem;
+}

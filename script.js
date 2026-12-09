@@ -22,7 +22,7 @@ class DoctorManagementSystem {
         this.currentUser = null;
         this.currentAdminChamber = null;
         this.editingDoctorId = null;
-        this.scheduleDraft = []; // copy edited in the schedule pop-up until Save
+        this.scheduleDraft = []; // the admin's chamber times shown in the schedule pop-up
         this.newDoctorDraft = []; // default availability typed into the Add New Doctor form
         this.updatingFilters = false; // Flag to prevent recursive updates
         
@@ -126,9 +126,11 @@ class DoctorManagementSystem {
         });
 
         // Schedule editor
-        document.getElementById('add-schedule-btn').addEventListener('click', () => this.addScheduleItem());
-        document.getElementById('save-schedule').addEventListener('click', () => this.saveSchedule());
-        document.getElementById('cancel-schedule').addEventListener('click', () => this.hideModal('schedule-modal'));
+        document.getElementById('add-schedule-btn').addEventListener('click', () => this.openInlineScheduleForm());
+        document.getElementById('close-schedule').addEventListener('click', () => this.hideModal('schedule-modal'));
+        // Runs before the pop-up's own click handlers (capture phase), so a new time
+        // is saved even when the click that leaves it also closes the pop-up
+        document.addEventListener('click', (e) => this.handleClickOutsideInlineForm(e), true);
 
         // Click outside modal to close
         document.querySelectorAll('.modal').forEach(modal => {
@@ -483,8 +485,10 @@ class DoctorManagementSystem {
         if (!doctor) return;
 
         this.editingDoctorId = doctorId;
-        // Admins edit only their own chamber's times. Edit a copy so Cancel throws the changes away
-        this.scheduleDraft = JSON.parse(JSON.stringify(this.getSchedule(doctor, this.currentAdminChamber)));
+        // Admins edit only their own chamber's times, listed in week order
+        this.scheduleDraft = JSON.parse(JSON.stringify(this.getSchedule(doctor, this.currentAdminChamber)))
+            .sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
+        this.closeInlineScheduleForm();
         document.getElementById('schedule-modal-title').textContent =
             `Edit Schedule - ${doctor.name} at ${this.currentAdminChamber}`;
         this.populateScheduleEditor();
@@ -532,8 +536,11 @@ class DoctorManagementSystem {
         return true;
     }
 
-    /** Shows a schedule list in the element with listId, each item with a Remove button. */
-    renderScheduleList(listId, draft) {
+    /**
+     * Shows a schedule list in the element with listId, each item with a Remove button.
+     * onRemove, if given, runs after an item is removed (the schedule pop-up saves then).
+     */
+    renderScheduleList(listId, draft, onRemove = null) {
         const scheduleList = document.getElementById(listId);
         scheduleList.innerHTML = '';
 
@@ -554,28 +561,67 @@ class DoctorManagementSystem {
             `;
             scheduleItem.querySelector('button').addEventListener('click', () => {
                 draft.splice(index, 1);
-                this.renderScheduleList(listId, draft);
+                this.renderScheduleList(listId, draft, onRemove);
+                if (onRemove) onRemove();
             });
             scheduleList.appendChild(scheduleItem);
         });
     }
 
-    // Schedule editor (works on this.scheduleDraft until Save)
+    // Schedule pop-up: every add and remove is saved straight away
+
     populateScheduleEditor() {
-        this.renderScheduleList('schedule-list', this.scheduleDraft);
+        this.renderScheduleList('schedule-list', this.scheduleDraft, () => this.saveSchedule('Time removed'));
     }
 
-    addScheduleItem() {
-        const dayInput = document.getElementById('new-schedule-day');
-        const timeInput = document.getElementById('new-schedule-time');
-        if (this.addTimeToDraft(this.scheduleDraft, dayInput.value, timeInput.value)) {
+    /** Shows the in-place day and time entry under the list. */
+    openInlineScheduleForm() {
+        document.getElementById('new-schedule-day').value = '';
+        document.getElementById('new-schedule-time').value = '';
+        document.getElementById('inline-schedule-form').classList.remove('hidden');
+        document.getElementById('add-schedule-btn').classList.add('hidden');
+        document.getElementById('new-schedule-day').focus();
+    }
+
+    closeInlineScheduleForm() {
+        document.getElementById('inline-schedule-form').classList.add('hidden');
+        document.getElementById('add-schedule-btn').classList.remove('hidden');
+    }
+
+    isInlineScheduleFormOpen() {
+        return !document.getElementById('inline-schedule-form').classList.contains('hidden');
+    }
+
+    /**
+     * A click anywhere outside the in-place entry saves it.
+     * - day and time both chosen: the time is added and saved
+     * - nothing chosen: the entry just closes
+     * - only one chosen: a message asks for the other, unless the click closes the pop-up
+     */
+    handleClickOutsideInlineForm(e) {
+        if (!this.isInlineScheduleFormOpen()) return;
+        const form = document.getElementById('inline-schedule-form');
+        if (form.contains(e.target)) return;
+
+        const day = document.getElementById('new-schedule-day').value;
+        const time = document.getElementById('new-schedule-time').value;
+        const closesPopup = e.target.id === 'schedule-modal' || e.target.id === 'close-schedule'
+            || e.target.closest('#schedule-modal .close');
+
+        if (day && time) {
+            this.addTimeToDraft(this.scheduleDraft, day, time);
+            this.closeInlineScheduleForm();
             this.populateScheduleEditor();
-            dayInput.value = '';
-            timeInput.value = '';
+            this.saveSchedule('Time added');
+        } else if ((!day && !time) || closesPopup) {
+            this.closeInlineScheduleForm();
+        } else {
+            this.showError('Please select both day and time');
         }
     }
 
-    async saveSchedule() {
+    /** Writes the pop-up's times into the doctor's schedule and saves output.json. */
+    async saveSchedule(message) {
         const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
         if (!doctor) return;
 
@@ -587,10 +633,9 @@ class DoctorManagementSystem {
             .concat(JSON.parse(JSON.stringify(this.scheduleDraft)));
         doctor.weekavailability = withDraft(doctor.weekavailability);
         doctor.defaultavailability = withDraft(doctor.defaultavailability);
-        this.hideModal('schedule-modal');
         this.displayDoctors(this.getChamberDoctors());
         if (await this.saveData()) {
-            this.showSuccess('Schedule updated successfully');
+            this.showSuccess(`${message} and saved`);
         }
     }
 

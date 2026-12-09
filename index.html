@@ -241,36 +241,27 @@
             <div class="modal-body">
                 <div class="schedule-editor">
                     <div class="current-schedule">
-                        <h4>Current Schedule</h4>
+                        <h4>Schedule</h4>
+                        <p class="form-note">Changes save straight away. Click Add Time, pick a day and time, then click anywhere outside the new entry to save it.</p>
                         <div id="schedule-list"></div>
-                    </div>
-                    <div class="add-schedule">
-                        <h4>Add New Schedule</h4>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="new-schedule-day">Day:</label>
-                                <select id="new-schedule-day">
-                                    <option value="Monday">Monday</option>
-                                    <option value="Tuesday">Tuesday</option>
-                                    <option value="Wednesday">Wednesday</option>
-                                    <option value="Thursday">Thursday</option>
-                                    <option value="Friday">Friday</option>
-                                    <option value="Saturday">Saturday</option>
-                                    <option value="Sunday">Sunday</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="new-schedule-time">Time:</label>
-                                <input type="time" id="new-schedule-time">
-                            </div>
-                            <div class="form-group">
-                                <button type="button" id="add-schedule-btn" class="btn-success">Add</button>
-                            </div>
+                        <!-- In-place entry for a new time; saved when the user clicks outside it -->
+                        <div id="inline-schedule-form" class="schedule-item inline-schedule-form hidden">
+                            <select id="new-schedule-day" aria-label="Day">
+                                <option value="">-- Day --</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                            <input type="time" id="new-schedule-time" aria-label="Time">
                         </div>
+                        <button type="button" id="add-schedule-btn" class="btn-success">+ Add Time</button>
                     </div>
                     <div class="form-actions">
-                        <button type="button" class="btn-primary" id="save-schedule">Save Changes</button>
-                        <button type="button" class="btn-secondary" id="cancel-schedule">Cancel</button>
+                        <button type="button" class="btn-primary" id="close-schedule">Done</button>
                     </div>
                 </div>
             </div>
