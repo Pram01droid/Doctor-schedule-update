@@ -531,12 +531,19 @@ input:focus, select:focus {
     font-weight: 600;
 }
 
-#schedule-list {
+#schedule-list,
+.schedule-list {
     border: 1px solid var(--gray-200);
     border-radius: var(--border-radius);
     padding: 1rem;
     min-height: 200px;
     background: var(--light-bg);
+}
+
+/* Shorter list inside the Add New Doctor form */
+#new-doctor-schedule-list {
+    min-height: 0;
+    margin: 0.5rem 0;
 }
 
 .schedule-item {
@@ -655,5 +662,18 @@ input:focus, select:focus {
 .form-note {
     margin: 0.25rem 0 0;
     color: #4b5563;
+    font-size: 0.9rem;
+}
+
+/* Chamber checkboxes in the Add New Doctor form */
+.chamber-checkboxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.25rem 1rem;
+    margin-top: 0.25rem;
+}
+
+.chamber-checkbox {
+    font-weight: normal;
     font-size: 0.9rem;
 }

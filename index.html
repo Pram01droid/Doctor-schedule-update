@@ -156,12 +156,38 @@
                         </div>
                         <div class="form-group">
                             <label for="new-doctor-dept">Department:</label>
-                            <input type="text" id="new-doctor-dept" required>
+                            <input type="text" id="new-doctor-dept" list="department-options" required>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="new-doctor-chambers">Chambers:</label>
-                        <input type="text" id="new-doctor-chambers" placeholder="Comma separated chamber names" required>
+                        <label>Chambers:</label>
+                        <div id="new-doctor-chambers" class="chamber-checkboxes"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Default Availability at <span id="new-doctor-admin-chamber"></span>:</label>
+                        <div id="new-doctor-schedule-list" class="schedule-list"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="new-doctor-day">Day:</label>
+                                <select id="new-doctor-day">
+                                    <option value="">-- Select Day --</option>
+                                    <option value="Monday">Monday</option>
+                                    <option value="Tuesday">Tuesday</option>
+                                    <option value="Wednesday">Wednesday</option>
+                                    <option value="Thursday">Thursday</option>
+                                    <option value="Friday">Friday</option>
+                                    <option value="Saturday">Saturday</option>
+                                    <option value="Sunday">Sunday</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-doctor-time">Time:</label>
+                                <input type="time" id="new-doctor-time">
+                            </div>
+                            <div class="form-group">
+                                <button type="button" id="add-new-doctor-time-btn" class="btn-success">Add</button>
+                            </div>
+                        </div>
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn-success">Add Doctor</button>

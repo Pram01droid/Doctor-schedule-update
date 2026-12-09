@@ -23,6 +23,7 @@ class DoctorManagementSystem {
         this.currentAdminChamber = null;
         this.editingDoctorId = null;
         this.scheduleDraft = []; // copy edited in the schedule pop-up until Save
+        this.newDoctorDraft = []; // default availability typed into the Add New Doctor form
         this.updatingFilters = false; // Flag to prevent recursive updates
         
         // Admin credentials (in real app, this would be server-side)
@@ -106,6 +107,7 @@ class DoctorManagementSystem {
         document.getElementById('view-all-btn').addEventListener('click', () => this.viewAllDoctors());
         document.getElementById('add-doctor-form').addEventListener('submit', (e) => this.handleAddDoctor(e));
         document.getElementById('cancel-add-doctor').addEventListener('click', () => this.hideModal('add-doctor-modal'));
+        document.getElementById('add-new-doctor-time-btn').addEventListener('click', () => this.addNewDoctorTime());
         document.getElementById('edit-doctor-form').addEventListener('submit', (e) => this.handleEditDoctor(e));
         document.getElementById('cancel-edit-doctor').addEventListener('click', () => this.hideModal('edit-doctor-modal'));
 
@@ -319,7 +321,48 @@ class DoctorManagementSystem {
     showAddDoctorModal() {
         this.hideModal('add-doctor-modal');
         document.getElementById('add-doctor-form').reset();
+        this.newDoctorDraft = [];
+        document.getElementById('new-doctor-admin-chamber').textContent = this.currentAdminChamber;
+        this.renderScheduleList('new-doctor-schedule-list', this.newDoctorDraft);
+        this.fillDepartmentOptions();
+        this.fillChamberCheckboxes();
         this.showModal('add-doctor-modal');
+    }
+
+    /**
+     * Lists every known chamber as a checkbox. Chamber names contain commas,
+     * so they are picked from a list instead of typed. The admin's own chamber
+     * is always ticked, since a new doctor must be visible to that admin.
+     */
+    fillChamberCheckboxes() {
+        const container = document.getElementById('new-doctor-chambers');
+        container.innerHTML = '';
+        const chamberNames = this.chambersData.map(chamber => chamber.name).filter(Boolean).sort();
+        chamberNames.forEach(name => {
+            const label = document.createElement('label');
+            label.className = 'chamber-checkbox';
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = name;
+            if (name === this.currentAdminChamber) {
+                checkbox.checked = true;
+                checkbox.disabled = true;
+            }
+            label.appendChild(checkbox);
+            label.appendChild(document.createTextNode(' ' + name));
+            container.appendChild(label);
+        });
+    }
+
+    /** Adds the day and time chosen in the Add New Doctor form to its availability list. */
+    addNewDoctorTime() {
+        const dayInput = document.getElementById('new-doctor-day');
+        const timeInput = document.getElementById('new-doctor-time');
+        if (this.addTimeToDraft(this.newDoctorDraft, dayInput.value, timeInput.value)) {
+            this.renderScheduleList('new-doctor-schedule-list', this.newDoctorDraft);
+            dayInput.value = '';
+            timeInput.value = '';
+        }
     }
 
     getNextDoctorId() {
@@ -332,11 +375,26 @@ class DoctorManagementSystem {
 
     async handleAddDoctor(e) {
         e.preventDefault();
-        const name = document.getElementById('new-doctor-name').value;
-        const department = document.getElementById('new-doctor-dept').value;
-        const chambersText = document.getElementById('new-doctor-chambers').value;
+        const name = document.getElementById('new-doctor-name').value.trim().replace(/\s+/g, ' ');
+        // Departments are stored in capitals, e.g. "MEDICINE"
+        const department = document.getElementById('new-doctor-dept').value.trim().replace(/\s+/g, ' ').toUpperCase();
+
+        // Filters and search find doctors by name, so names must stay unique
+        const sameName = this.doctorsData.find(d => d.name.toLowerCase() === name.toLowerCase());
+        if (sameName) {
+            this.showError(`Another doctor is already called ${sameName.name}`);
+            return;
+        }
+
+        // A day and time chosen but not yet added with the Add button still counts
+        const pendingDay = document.getElementById('new-doctor-day').value;
+        const pendingTime = document.getElementById('new-doctor-time').value;
+        if (pendingDay && pendingTime) {
+            this.addTimeToDraft(this.newDoctorDraft, pendingDay, pendingTime);
+        }
         
-        const chambers = chambersText.split(',').map(c => c.trim()).filter(c => c);
+        const chambers = [...document.querySelectorAll('#new-doctor-chambers input:checked')]
+            .map(checkbox => checkbox.value);
         
         if (!chambers.includes(this.currentAdminChamber)) {
             chambers.push(this.currentAdminChamber);
@@ -347,8 +405,9 @@ class DoctorManagementSystem {
             name: name,
             department: department,
             chambers: chambers,
-            weekavailability: [],
-            defaultavailability: []
+            // The default availability is also this week's schedule
+            weekavailability: JSON.parse(JSON.stringify(this.newDoctorDraft)),
+            defaultavailability: JSON.parse(JSON.stringify(this.newDoctorDraft))
         };
 
         this.doctorsData.push(newDoctor);
@@ -373,7 +432,12 @@ class DoctorManagementSystem {
         document.getElementById('edit-doctor-dept').value = doctor.department || '';
         document.getElementById('edit-doctor-chambers').textContent = this.getChambers(doctor).join(', ');
 
-        // Suggest existing departments so a typo does not create a new one
+        this.fillDepartmentOptions();
+        this.showModal('edit-doctor-modal');
+    }
+
+    /** Suggests existing departments in the department boxes, so a typo does not create a new one. */
+    fillDepartmentOptions() {
         const departments = [...new Set(this.doctorsData.map(d => d.department).filter(Boolean))].sort();
         const datalist = document.getElementById('department-options');
         datalist.innerHTML = '';
@@ -382,8 +446,6 @@ class DoctorManagementSystem {
             option.value = department;
             datalist.appendChild(option);
         });
-
-        this.showModal('edit-doctor-modal');
     }
 
     async handleEditDoctor(e) {
@@ -442,17 +504,45 @@ class DoctorManagementSystem {
         }
     }
 
-    // Schedule Management (works on this.scheduleDraft until Save)
-    populateScheduleEditor() {
-        const scheduleList = document.getElementById('schedule-list');
+    // Schedule lists, shared by the schedule editor and the Add New Doctor form
+
+    /**
+     * Adds a day and time to a schedule list at the admin's chamber, kept in week order.
+     * Returns false (and shows a message) when the day or time is missing.
+     */
+    addTimeToDraft(draft, day, time) {
+        if (!day || !time) {
+            this.showError('Please select both day and time');
+            return false;
+        }
+
+        // Add the time to an existing day, or create the day
+        const existingDay = draft.find(entry => entry.day === day);
+        if (existingDay) {
+            if (!existingDay.time.includes(time)) {
+                existingDay.time.push(time);
+                // Times from the time picker ("09:30", "18:00") sort correctly as text
+                if (existingDay.time.every(t => /^\d{2}:\d{2}$/.test(t))) existingDay.time.sort();
+            }
+        } else {
+            draft.push({ chamber: this.currentAdminChamber, day: day, time: [time] });
+        }
+
+        draft.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
+        return true;
+    }
+
+    /** Shows a schedule list in the element with listId, each item with a Remove button. */
+    renderScheduleList(listId, draft) {
+        const scheduleList = document.getElementById(listId);
         scheduleList.innerHTML = '';
 
-        if (this.scheduleDraft.length === 0) {
+        if (draft.length === 0) {
             scheduleList.innerHTML = '<p class="text-center">No schedule set</p>';
             return;
         }
 
-        this.scheduleDraft.forEach((schedule, index) => {
+        draft.forEach((schedule, index) => {
             const scheduleItem = document.createElement('div');
             scheduleItem.className = 'schedule-item';
             scheduleItem.innerHTML = `
@@ -460,44 +550,29 @@ class DoctorManagementSystem {
                     <span class="schedule-time">${schedule.day}</span>
                     <span>: ${this.formatTimeArray(schedule.time)}</span>
                 </div>
-                <button type="button" class="btn-danger" onclick="doctorSystem.removeScheduleItem(${index})">Remove</button>
+                <button type="button" class="btn-danger">Remove</button>
             `;
+            scheduleItem.querySelector('button').addEventListener('click', () => {
+                draft.splice(index, 1);
+                this.renderScheduleList(listId, draft);
+            });
             scheduleList.appendChild(scheduleItem);
         });
     }
 
-    removeScheduleItem(index) {
-        this.scheduleDraft.splice(index, 1);
-        this.populateScheduleEditor();
+    // Schedule editor (works on this.scheduleDraft until Save)
+    populateScheduleEditor() {
+        this.renderScheduleList('schedule-list', this.scheduleDraft);
     }
 
     addScheduleItem() {
-        const day = document.getElementById('new-schedule-day').value;
-        const time = document.getElementById('new-schedule-time').value;
-        
-        if (!day || !time) {
-            this.showError('Please select both day and time');
-            return;
+        const dayInput = document.getElementById('new-schedule-day');
+        const timeInput = document.getElementById('new-schedule-time');
+        if (this.addTimeToDraft(this.scheduleDraft, dayInput.value, timeInput.value)) {
+            this.populateScheduleEditor();
+            dayInput.value = '';
+            timeInput.value = '';
         }
-
-        // Add the time to an existing day, or create the day
-        const existingDay = this.scheduleDraft.find(s => s.day === day);
-        if (existingDay) {
-            if (!existingDay.time.includes(time)) {
-                existingDay.time.push(time);
-            }
-        } else {
-            this.scheduleDraft.push({ chamber: this.currentAdminChamber, day: day, time: [time] });
-        }
-
-        // Sort by day
-        this.scheduleDraft.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
-
-        this.populateScheduleEditor();
-        
-        // Clear form
-        document.getElementById('new-schedule-day').value = '';
-        document.getElementById('new-schedule-time').value = '';
     }
 
     async saveSchedule() {
