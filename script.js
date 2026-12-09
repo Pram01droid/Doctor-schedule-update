@@ -597,8 +597,8 @@ class DoctorManagementSystem {
             scheduleItem.className = 'schedule-item';
             scheduleItem.innerHTML = `
                 <div>
-                    <span class="schedule-time">${schedule.day}</span>
-                    <span>: ${this.formatTimeArray(schedule.time)}</span>
+                    <span class="schedule-time">${this.escapeHtml(schedule.day)}</span>
+                    <span>: ${this.escapeHtml(this.formatTimeArray(schedule.time) || 'Time not given')}</span>
                 </div>
                 <button type="button" class="btn-danger">Remove</button>
             `;
@@ -971,15 +971,7 @@ class DoctorManagementSystem {
 
         sortedChambers.forEach(chamberName => {
             const chamberData = this.chambersData.find(c => c.name === chamberName);
-            let phoneList = [];
-            if (chamberData) {
-                if (Array.isArray(chamberData.phone)) {
-                    phoneList = chamberData.phone.filter(Boolean);
-                } else if (chamberData.phone) {
-                    phoneList = [chamberData.phone];
-                }
-            }
-            const phone = phoneList.length > 0 ? phoneList.join(', ') : 'N/A';
+            const phoneTexts = this.getChamberInfo(chamberName).phone;
             
             // Try to extract address from chamber name if it contains location info
             // Otherwise use the chamber name itself or a default message
@@ -1000,15 +992,12 @@ class DoctorManagementSystem {
 
             sidebarHTML += `
                 <div class="chamber-item">
-                    <div class="chamber-name">${chamberName}</div>
+                    <div class="chamber-name">${this.escapeHtml(chamberName)}</div>
                     <div class="chamber-details">
-                        <div class="chamber-detail-item phone">
-                            <strong>Phone:</strong>
-                            <span>${phone}</span>
-                        </div>
+                        ${this.renderPhoneList(phoneTexts)}
                         <div class="chamber-detail-item address">
                             <strong>Location:</strong>
-                            <span>${address}</span>
+                            <span>${this.escapeHtml(address)}</span>
                         </div>
                     </div>
                 </div>
@@ -1052,17 +1041,17 @@ class DoctorManagementSystem {
         const chambersHtml = chambers.length > 0
             ? chambers.map(chamber => {
                 const info = this.getChamberInfo(chamber);
-                const phones = info.phone.length > 0 ? info.phone.join(', ') : 'N/A';
-                const address = info.address || chamber;
+                const address = info.address
+                    ? `<div class="chamber-address">${this.escapeHtml(info.address)}</div>` : '';
                 return `
                     <div class="chamber-block">
-                        <div class="chamber-name">${chamber}</div>
-                        <div class="chamber-detail">Phone: ${phones}</div>
-                        <div class="chamber-detail">Location: ${address}</div>
-                        <div class="chamber-detail">Availability: ${this.formatAvailabilityByDay(doctor, chamber)}</div>
+                        <div class="chamber-name">${this.escapeHtml(chamber)}</div>
+                        ${this.renderPhoneList(info.phone)}
+                        ${address}
+                        ${this.renderScheduleTable(doctor, chamber)}
                     </div>
                 `;
-            }).join('') : '<div class="chamber-detail">No chambers assigned</div>';
+            }).join('') : '<p class="schedule-empty">No chambers assigned</p>';
 
         const isAdmin = this.currentUser === 'admin';
         const canEdit = isAdmin && (!this.currentAdminChamber || 
@@ -1071,8 +1060,8 @@ class DoctorManagementSystem {
         card.innerHTML = `
             <div class="doctor-header">
                 <div>
-                    <div class="doctor-name">${doctor.name}</div>
-                    <div class="doctor-department">${doctor.department || 'Department not set'}</div>
+                    <div class="doctor-name">${this.escapeHtml(doctor.name)}</div>
+                    <div class="doctor-department">${this.escapeHtml(doctor.department || 'Department not set')}</div>
                 </div>
                 ${canEdit ? `
                     <div class="doctor-actions">
@@ -1100,45 +1089,146 @@ class DoctorManagementSystem {
         return { phone, address };
     }
 
+    // ---------- Display helpers ----------
+
+    /** Makes text safe to put inside HTML. */
+    escapeHtml(text) {
+        return String(text ?? '').replace(/[&<>"']/g, ch =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    /** Minutes from midnight as "9 AM" or "1:30 PM". */
+    formatMinutes(minutes) {
+        const hour24 = Math.floor(minutes / 60) % 24;
+        const minute = minutes % 60;
+        const hour12 = hour24 % 12 || 12;
+        const ampm = hour24 < 12 ? 'AM' : 'PM';
+        return minute ? `${hour12}:${String(minute).padStart(2, '0')} ${ampm}` : `${hour12} ${ampm}`;
+    }
+
+    /**
+     * Writes one stored time in a single style:
+     * "9.00 am" -> "9 AM", "12 PM 1.30 PM" -> "12 PM – 1:30 PM", "17:00" -> "5 PM",
+     * "10.00 AM Onwards" -> "10 AM onwards", "on appoinment" -> "On appointment".
+     */
+    formatTimeText(text) {
+        let cleaned = String(text || '').trim().replace(/appoin?t?ment/gi, 'appointment');
+        if (!cleaned) return '';
+
+        // Only clock times (and "-", "to")? Show as a single time or a range
+        const onlyTimes = cleaned.replace(/\d{1,2}([.:]\d{2})?|am|pm|noon|to|[-–\s]/gi, '') === '';
+        const range = this.parseTimeRange(cleaned);
+        if (onlyTimes && range) {
+            const isRange = range.end !== range.start + 1;
+            return isRange
+                ? `${this.formatMinutes(range.start)} – ${this.formatMinutes(range.end)}`
+                : this.formatMinutes(range.start);
+        }
+
+        // Words as well: tidy each clock time and keep the words
+        cleaned = cleaned.replace(/(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm|noon)\b/gi, match => {
+            const time = this.parseTimeRange(match);
+            return time ? this.formatMinutes(time.start) : match;
+        });
+        cleaned = cleaned.replace(/\bonwards\b/i, 'onwards');
+        return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
+    /** A day's times as one line, e.g. "9 AM, 6 PM – 8 PM" (used in the schedule editor). */
     formatTimeArray(times) {
-        if (!times || !Array.isArray(times)) return 'N/A';
-        
-        return times.map(time => {
-            if (typeof time === 'string' && time.includes(':')) {
-                return this.convertTo12Hour([time]);
-            }
-            return time;
-        }).join(', ');
+        if (!Array.isArray(times)) return '';
+        return times.map(time => this.formatTimeText(time)).filter(Boolean).join(', ');
     }
 
-    convertTo12Hour(timeArray) {
-        if (!Array.isArray(timeArray)) return 'N/A';
-        
-        return timeArray.map(time => {
-            if (typeof time === 'string' && time.includes(':')) {
-                const [hour, minute] = time.split(':');
-                const hourInt = parseInt(hour, 10);
-                const ampm = hourInt >= 12 ? 'PM' : 'AM';
-                const displayHour = hourInt % 12 || 12;
-                return `${displayHour}:${minute} ${ampm}`;
-            }
-            return time;
-        }).join(', ');
+    /**
+     * Turns stored phone text into separate numbers. Handles:
+     * - several numbers split by "/"          "9093097523 / 9733585032"
+     * - short endings that reuse a number     "8609004549/50/69" -> ...4549, ...4550, ...4569
+     * - landlines with an STD code             "(03212)255288", "03212259444"
+     * - WhatsApp marks                         "9933809190(Wh)"
+     * Returns [{ display, tel, whatsapp }].
+     */
+    parsePhoneNumbers(phoneTexts) {
+        const numbers = [];
+        phoneTexts.forEach(text => {
+            let lastFull = '';
+            String(text).split('/').forEach(part => {
+                const whatsapp = /\(\s*wh\s*\)/i.test(part);
+                const std = part.match(/\(\s*(0\d{2,4})\s*\)/);
+                let digits = part.replace(/\(\s*wh\s*\)/i, '').replace(/\D/g, '');
+                if (!digits) return;
+
+                if (digits.length <= 4 && lastFull.length > digits.length) {
+                    digits = lastFull.slice(0, -digits.length) + digits; // short ending
+                } else {
+                    lastFull = digits;
+                }
+
+                let display = digits;
+                if (std) {
+                    display = `${std[1]} ${digits.slice(std[1].length)}`;
+                } else if (/^0\d{10}$/.test(digits)) {
+                    display = `${digits.slice(0, 5)} ${digits.slice(5)}`;   // 03212 259444
+                } else if (/^[6-9]\d{9}$/.test(digits)) {
+                    display = `${digits.slice(0, 5)} ${digits.slice(5)}`;   // 97353 02996
+                }
+                const tel = '+91' + digits.replace(/^0/, '');
+                if (!numbers.some(n => n.tel === tel)) numbers.push({ display, tel, whatsapp });
+            });
+        });
+        return numbers;
     }
 
-    /** Days and times of a doctor at one chamber, e.g. "Monday: 9 AM | Thursday: 10.00 AM". */
-    formatAvailabilityByDay(doctor, chamber) {
+    /** Phone numbers as a list of tap-to-call links. */
+    renderPhoneList(phoneTexts) {
+        const numbers = this.parsePhoneNumbers(phoneTexts || []);
+        if (numbers.length === 0) return '<div class="phone-list phone-none">Phone not available</div>';
+        return `
+            <ul class="phone-list">
+                ${numbers.map(n => `
+                    <li>
+                        <a href="tel:${n.tel}">${this.escapeHtml(n.display)}</a>
+                        ${n.whatsapp ? '<span class="phone-tag">WhatsApp</span>' : ''}
+                    </li>`).join('')}
+            </ul>`;
+    }
+
+    /**
+     * A doctor's days at one chamber, one row per day in week order, with all of that
+     * day's times. Today's row is highlighted.
+     */
+    renderScheduleTable(doctor, chamber) {
         const schedule = this.getSchedule(doctor, chamber);
         if (schedule.length === 0) {
             // A doctor with no fixed days may carry a note such as "On appointment"
-            return doctor.note || 'Days not known';
+            return `<p class="schedule-empty">${this.escapeHtml(doctor.note || 'Days not known')}</p>`;
         }
-        return schedule
-            .map(slot => {
-                const times = this.formatTimeArray(slot.time.filter(Boolean));
-                return times ? `${slot.day}: ${times}` : slot.day;
-            })
-            .join(' | ');
+
+        // Merge entries for the same day; keep each time once, earliest first
+        const timesByDay = new Map();
+        schedule.forEach(entry => {
+            const times = timesByDay.get(entry.day) || [];
+            entry.time.filter(t => t && t.trim()).forEach(t => { if (!times.includes(t)) times.push(t); });
+            timesByDay.set(entry.day, times);
+        });
+        const startOf = text => (this.parseTimeRange(text) || { start: 24 * 60 }).start;
+        const today = DAYS[(new Date().getDay() + 6) % 7]; // getDay(): Sunday = 0
+
+        const rows = DAYS.filter(day => timesByDay.has(day)).map(day => {
+            const times = [...new Set(timesByDay.get(day)
+                .sort((a, b) => startOf(a) - startOf(b))
+                .map(t => this.formatTimeText(t)))];
+            const timesHtml = times.length
+                ? times.map(t => `<span class="time-slot">${this.escapeHtml(t)}</span>`).join('')
+                : '<span class="time-missing">Time not given</span>';
+            const isToday = day === today;
+            return `
+                <tr${isToday ? ' class="is-today"' : ''}>
+                    <th scope="row">${day}${isToday ? ' <span class="today-tag">Today</span>' : ''}</th>
+                    <td><div class="time-slots">${timesHtml}</div></td>
+                </tr>`;
+        }).join('');
+        return `<table class="schedule-table"><tbody>${rows}</tbody></table>`;
     }
 
     // Modal Management

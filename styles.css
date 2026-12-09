@@ -693,3 +693,164 @@ input:focus, select:focus {
 #add-schedule-btn {
     margin-top: 0.75rem;
 }
+
+/* ---------- Doctor card: one panel per chamber ---------- */
+.chamber-block {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    background: var(--light-bg);
+    padding: 0.9rem 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.chamber-block:last-child {
+    margin-bottom: 0;
+}
+
+.chamber-block .chamber-name {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.chamber-address {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    margin-bottom: 0.5rem;
+}
+
+.chamber-address::before {
+    content: "📍 ";
+}
+
+/* Phone numbers: one tap-to-call button each */
+.phone-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+    padding: 0;
+}
+
+.phone-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.phone-list a {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--gray-300);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--primary-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.phone-list a::before {
+    content: "📞 ";
+}
+
+.phone-list a:hover,
+.phone-list a:focus {
+    border-color: var(--primary-color);
+    background: var(--gray-100);
+}
+
+.phone-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 999px;
+    padding: 0.1rem 0.45rem;
+}
+
+.phone-none {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+/* Schedule: one row per day */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* same day column width in every chamber */
+    font-size: 0.9rem;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 0.35rem 0.5rem;
+    border-top: 1px solid var(--gray-200);
+    text-align: left;
+    vertical-align: top;
+}
+
+.schedule-table tr:first-child th,
+.schedule-table tr:first-child td {
+    border-top: none;
+}
+
+.schedule-table th {
+    width: 9.5rem;
+    font-weight: 600;
+    color: var(--gray-800);
+    white-space: nowrap;
+}
+
+.time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.time-slot {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    padding: 0.05rem 0.45rem;
+    color: var(--gray-800);
+    white-space: nowrap;
+}
+
+.time-missing,
+.schedule-empty {
+    color: var(--secondary-color);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+.schedule-table tr.is-today th,
+.schedule-table tr.is-today td {
+    background: #eff6ff;
+}
+
+.today-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--primary-color);
+    border-radius: 999px;
+    padding: 0.05rem 0.4rem;
+    margin-left: 0.25rem;
+    vertical-align: middle;
+}
+
+@media (max-width: 480px) {
+    .schedule-table th {
+        width: 7rem;
+        white-space: normal;
+    }
+
+    /* Put "Today" under the day name so it does not touch the times */
+    .today-tag {
+        display: table;
+        margin: 0.2rem 0 0;
+    }
+}
