@@ -96,7 +96,7 @@ Repeat for each chamber. No reload is needed.
 ### Looking after the live site
 
 - **Update the code** after pushing changes to GitHub: in a Bash console run `cd ~/Doctor-schedule-update && git pull`, then click **Reload** on the Web tab.
-- **Keep it running:** a free web app is switched off after 3 months unless you log in and click **Run until 3 months from today** on the Web tab. PythonAnywhere emails a reminder first.
+- **Keep it running:** a free web app is switched off after a month unless you log in and click **Run until 1 month from today** on the Web tab (the Web tab shows the date). PythonAnywhere emails a reminder first.
 - **Backups:** before the first change of each day, a copy of `output.json` is saved in `~/rcc-data/backups/` (the last 30 are kept). To undo a bad day, copy one of them over `~/rcc-data/output.json`.
 - **Get the latest data onto your computer:** download `~/rcc-data/output.json` from the **Files** tab.
 - **Errors:** the Web tab links to an **error log** and a **server log**.
