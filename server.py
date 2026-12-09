@@ -1,9 +1,13 @@
 """
-Doctor Management System - local server
+Doctor Management System - server
 
 Serves the website, handles admin login, and saves changes back to output.json,
 which acts as the database. Also resets every doctor's weekavailability to
-defaultavailability each Sunday at 23:55.
+defaultavailability each Sunday at 23:55 (India time).
+
+It runs two ways, with the same code:
+- On this computer:   python3 server.py        then open http://localhost:8000
+- On PythonAnywhere:  as a WSGI web app ("application" below); see README.md
 
 Admin passwords are stored only as salted hashes in admins.json (kept out of git).
 Set or change a chamber's password (you will be asked to type it):
@@ -13,63 +17,130 @@ Remove a chamber's admin login:
 List chambers that have an admin login:
     python3 server.py --list-admins
 
-Run:  python3 server.py
-Open: http://localhost:8000
+Settings (environment variables, all optional):
+    DATA_DIR   folder for output.json, admins.json, sessions and backups
+               (default: this folder). On first run an empty DATA_DIR gets a
+               copy of this folder's output.json.
+    TIMEZONE   time zone for the Sunday 23:55 reset (default: Asia/Kolkata)
+    HOST, PORT address for "python3 server.py" (default: 127.0.0.1 and 8000)
 """
 
 import getpass
 import hashlib
 import hmac
 import json
+import mimetypes
 import os
 import secrets
+import shutil
 import sys
 import threading
 import time
-from datetime import datetime, timedelta
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import contextmanager
+from datetime import date, datetime, timedelta
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-HOST = "127.0.0.1"  # local only
-PORT = 8000
+try:
+    import fcntl  # Linux and macOS: lets several server processes share the files safely
+except ImportError:
+    fcntl = None
+
+try:
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+except ImportError:
+    ZoneInfo = None
+
+HOST = os.environ.get("HOST", "127.0.0.1")  # local only unless told otherwise
+PORT = int(os.environ.get("PORT", "8000"))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(BASE_DIR, "output.json")
-ADMINS_FILE = os.environ.get("ADMINS_FILE", os.path.join(BASE_DIR, "admins.json"))
+DATA_DIR = os.path.abspath(os.path.expanduser(os.environ.get("DATA_DIR", BASE_DIR)))
+SEED_FILE = os.path.join(BASE_DIR, "output.json")
+DATA_FILE = os.path.join(DATA_DIR, "output.json")
+ADMINS_FILE = os.environ.get("ADMINS_FILE", os.path.join(DATA_DIR, "admins.json"))
+SESSIONS_FILE = os.path.join(DATA_DIR, "sessions.json")
+LOCK_FILE = os.path.join(DATA_DIR, ".lock")
+BACKUP_DIR = os.path.join(DATA_DIR, "backups")
+TIMEZONE = os.environ.get("TIMEZONE", "Asia/Kolkata")
+
 RESET_CHECK_SECONDS = 30
 SESSION_HOURS = 8
 HASH_ITERATIONS = 200_000
 FAILED_LOGIN_DELAY_SECONDS = 1  # slows down password guessing
 MIN_PASSWORD_LENGTH = 8
+BACKUPS_KEPT = 30               # one copy of output.json per day of changes
+MAX_BODY_BYTES = 2_000_000
 
 # Only these files are served; everything else (admins.json, server.py, ...) is not
 PUBLIC_FILES = {"/": "index.html", "/index.html": "index.html", "/script.js": "script.js",
                 "/styles.css": "styles.css", "/output.json": "output.json"}
 
-data_lock = threading.Lock()      # one writer of output.json at a time
-sessions = {}                     # token -> {"chamber": ..., "expires": datetime}
-sessions_lock = threading.Lock()
+_thread_lock = threading.Lock()
 
 
-# ---------- JSON file helpers ----------
+# ---------- Files ----------
+
+@contextmanager
+def locked():
+    """One writer at a time, across threads and (where supported) across processes."""
+    with _thread_lock:
+        if fcntl is None:
+            yield
+            return
+        with open(LOCK_FILE, "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock, fcntl.LOCK_UN)
+
 
 def read_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
-def write_json(path, data):
-    """Write to a temp file first, then swap it in, so a crash never leaves half a file."""
+def write_json(path, data, private=False):
+    """Write to a temp file first, then swap it in, so a crash never leaves half a file.
+    private=True makes the file readable by this user only."""
     temp_file = path + ".tmp"
-    with open(temp_file, "w", encoding="utf-8") as f:
+    mode = 0o600 if private else 0o644
+    fd = os.open(temp_file, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, mode)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    if private and os.name == "posix":
+        os.chmod(temp_file, 0o600)
     os.replace(temp_file, path)
+
+
+def prepare_data_dir():
+    """Create DATA_DIR and give it a starting output.json the first time."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if not os.path.exists(DATA_FILE):
+        shutil.copyfile(SEED_FILE, DATA_FILE)
+        print(f"Created {DATA_FILE} from {SEED_FILE}")
 
 
 def read_data():
     return read_json(DATA_FILE)
 
 
+def backup_data():
+    """Before the first change of each day, keep a copy of output.json."""
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    target = os.path.join(BACKUP_DIR, f"output-{date.today().isoformat()}.json")
+    if os.path.exists(target) or not os.path.exists(DATA_FILE):
+        return
+    shutil.copyfile(DATA_FILE, target)
+    old = sorted(f for f in os.listdir(BACKUP_DIR) if f.startswith("output-") and f.endswith(".json"))
+    for name in old[:-BACKUPS_KEPT]:
+        os.remove(os.path.join(BACKUP_DIR, name))
+
+
 def write_data(data):
+    """Call inside locked()."""
+    backup_data()
     write_json(DATA_FILE, data)
 
 
@@ -95,39 +166,80 @@ def check_password(chamber, password):
 
 
 def set_password(chamber, password):
-    admins = read_admins()
     salt = secrets.token_bytes(16)
-    admins[chamber] = {"salt": salt.hex(), "hash": hash_password(password, salt, HASH_ITERATIONS),
-                       "iterations": HASH_ITERATIONS}
-    write_json(ADMINS_FILE, admins)
-    if os.name == "posix":
-        os.chmod(ADMINS_FILE, 0o600)  # readable by this user only
+    record = {"salt": salt.hex(), "hash": hash_password(password, salt, HASH_ITERATIONS),
+              "iterations": HASH_ITERATIONS}
+    with locked():
+        admins = read_admins()
+        admins[chamber] = record
+        write_json(ADMINS_FILE, admins, private=True)
+    end_chamber_sessions(chamber)  # a new password logs out old sessions
+
+
+def remove_admin(chamber):
+    with locked():
+        admins = read_admins()
+        if admins.pop(chamber, None) is None:
+            return False
+        write_json(ADMINS_FILE, admins, private=True)
+    end_chamber_sessions(chamber)
+    return True
 
 
 # ---------- Sessions ----------
+# Kept in sessions.json (not in memory) so logins survive a server restart and work
+# when the host runs more than one server process. Only a hash of each token is stored.
+
+def token_key(token):
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def read_live_sessions():
+    """{token hash: {"chamber": ..., "expires": unix time}}, without expired ones."""
+    if not os.path.exists(SESSIONS_FILE):
+        return {}
+    try:
+        sessions = read_json(SESSIONS_FILE)
+    except (ValueError, OSError):
+        return {}
+    now = time.time()
+    return {k: s for k, s in sessions.items() if s.get("expires", 0) > now}
+
 
 def create_session(chamber):
     token = secrets.token_urlsafe(32)
-    with sessions_lock:
-        sessions[token] = {"chamber": chamber, "expires": datetime.now() + timedelta(hours=SESSION_HOURS)}
+    with locked():
+        sessions = read_live_sessions()
+        sessions[token_key(token)] = {"chamber": chamber, "expires": time.time() + SESSION_HOURS * 3600}
+        write_json(SESSIONS_FILE, sessions, private=True)
     return token
 
 
 def session_chamber(token):
     """The chamber a valid token belongs to, or None."""
-    with sessions_lock:
-        session = sessions.get(token)
-        if not session:
-            return None
-        if session["expires"] < datetime.now():
-            del sessions[token]
-            return None
-        return session["chamber"]
+    if not token:
+        return None
+    session = read_live_sessions().get(token_key(token))
+    if not session or session["chamber"] not in read_admins():
+        return None
+    return session["chamber"]
 
 
 def end_session(token):
-    with sessions_lock:
-        sessions.pop(token, None)
+    if not token:
+        return
+    with locked():
+        sessions = read_live_sessions()
+        if sessions.pop(token_key(token), None) is not None:
+            write_json(SESSIONS_FILE, sessions, private=True)
+
+
+def end_chamber_sessions(chamber):
+    with locked():
+        sessions = read_live_sessions()
+        kept = {k: s for k, s in sessions.items() if s["chamber"] != chamber}
+        if len(kept) != len(sessions):
+            write_json(SESSIONS_FILE, kept, private=True)
 
 
 # ---------- Checking a save ----------
@@ -194,6 +306,16 @@ def find_save_problem(current, payload, chamber):
 
 # ---------- Weekly availability reset ----------
 
+def local_now():
+    """Current time in TIMEZONE (hosting servers usually run on UTC)."""
+    if ZoneInfo is not None:
+        try:
+            return datetime.now(ZoneInfo(TIMEZONE)).replace(tzinfo=None)
+        except ZoneInfoNotFoundError:
+            pass
+    return datetime.now()
+
+
 def last_reset_boundary(now):
     """Most recent Sunday 23:55 at or before `now`."""
     days_since_sunday = (now.weekday() + 1) % 7  # Monday=0 ... Sunday=6
@@ -207,9 +329,9 @@ def last_reset_boundary(now):
 
 def reset_availability_if_due():
     """Reset once per week. Also catches up if the server was off at 23:55."""
-    now = datetime.now()
+    now = local_now()
     boundary = last_reset_boundary(now)
-    with data_lock:
+    with locked():
         data = read_data()
         last_reset = data.get("lastReset")
         if not last_reset:
@@ -227,107 +349,175 @@ def reset_availability_if_due():
     print(f"[{now:%Y-%m-%d %H:%M}] Availability reset to default for the new week")
 
 
+_last_reset_check = 0.0
+
+
+def reset_if_due_now_and_then():
+    """Checked on requests (at most every RESET_CHECK_SECONDS), so the reset also
+    happens on hosts that do not allow a background thread."""
+    global _last_reset_check
+    if time.monotonic() - _last_reset_check < RESET_CHECK_SECONDS:
+        return
+    _last_reset_check = time.monotonic()
+    try:
+        reset_availability_if_due()
+    except Exception as error:  # never break a page load over this
+        print("Reset check failed:", error)
+
+
 def reset_loop():
     while True:
-        try:
-            reset_availability_if_due()
-        except Exception as error:  # keep the loop alive
-            print("Reset check failed:", error)
+        reset_if_due_now_and_then()
         time.sleep(RESET_CHECK_SECONDS)
 
 
-# ---------- HTTP handler ----------
+# ---------- Requests (shared by both ways of running) ----------
 
-class RequestHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=BASE_DIR, **kwargs)
+COMMON_HEADERS = [
+    ("Cache-Control", "no-store"),          # always fetch fresh files and data
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "same-origin"),
+]
 
-    def end_headers(self):
-        # Always fetch fresh files instead of cached copies
-        self.send_header("Cache-Control", "no-store")
-        super().end_headers()
 
-    def do_GET(self):
-        path = self.path.split("?", 1)[0]
+def json_response(status, body):
+    return status, [("Content-Type", "application/json")], json.dumps(body).encode("utf-8")
+
+
+def file_response(name):
+    path = DATA_FILE if name == "output.json" else os.path.join(BASE_DIR, name)
+    with open(path, "rb") as f:
+        content = f.read()
+    content_type = mimetypes.guess_type(name)[0] or "application/octet-stream"
+    if content_type.startswith("text/") or content_type in ("application/javascript", "application/json"):
+        content_type += "; charset=utf-8"
+    return 200, [("Content-Type", content_type)], content
+
+
+def bearer_token(authorization):
+    return authorization[len("Bearer "):] if authorization.startswith("Bearer ") else ""
+
+
+def handle_login(payload, token):
+    chamber = payload.get("chamber") if isinstance(payload, dict) else None
+    password = payload.get("password") if isinstance(payload, dict) else None
+    if not isinstance(chamber, str) or not isinstance(password, str) or not check_password(chamber, password):
+        time.sleep(FAILED_LOGIN_DELAY_SECONDS)
+        return json_response(401, {"error": "Invalid credentials"})
+    return json_response(200, {"token": create_session(chamber), "chamber": chamber})
+
+
+def handle_logout(payload, token):
+    end_session(token)
+    return json_response(200, {"ok": True})
+
+
+def handle_save(payload, token):
+    chamber = session_chamber(token)
+    if not chamber:
+        return json_response(401, {"error": "Please log in again"})
+    if not is_valid_payload(payload):
+        return json_response(400, {"error": "Expected doctors and chambers lists"})
+
+    with locked():
+        current = read_data()
+        problem = find_save_problem(current, payload, chamber)
+        if problem == "outdated":
+            return json_response(409, {"error": "The doctor list changed since this page loaded. "
+                                                "It has been reloaded; please make the change again."})
+        if problem:
+            return json_response(403, {"error": problem})
+        current["doctors"] = payload["doctors"]  # lastReset and chambers are kept
+        write_data(current)
+    return json_response(200, {"ok": True})
+
+
+POST_ROUTES = {"/api/login": handle_login, "/api/logout": handle_logout, "/api/save": handle_save}
+
+
+def handle_request(method, path, authorization, body):
+    """Returns (status, headers, body bytes)."""
+    path = path.split("?", 1)[0]
+    reset_if_due_now_and_then()
+
+    if method == "GET":
         if path == "/api/admin-chambers":
             # Chamber names only, for the login list; never passwords
-            self.send_json(200, {"chambers": sorted(read_admins())})
-            return
-        if path not in PUBLIC_FILES:
-            self.send_error(404)
-            return
-        self.path = "/" + PUBLIC_FILES[path]
-        super().do_GET()
+            return json_response(200, {"chambers": sorted(read_admins())})
+        if path in PUBLIC_FILES:
+            return file_response(PUBLIC_FILES[path])
+        return json_response(404, {"error": "Not found"})
 
-    def do_HEAD(self):
-        self.send_error(405)
-
-    def do_POST(self):
-        routes = {"/api/login": self.handle_login, "/api/logout": self.handle_logout,
-                  "/api/save": self.handle_save}
-        handler = routes.get(self.path)
+    if method == "POST":
+        handler = POST_ROUTES.get(path)
         if not handler:
-            self.send_json(404, {"error": "Not found"})
-            return
-        payload = self.read_json_body()
-        if payload is not None:
-            handler(payload)
-
-    def read_json_body(self):
+            return json_response(404, {"error": "Not found"})
         try:
-            length = int(self.headers.get("Content-Length", 0))
-            return json.loads(self.rfile.read(length).decode("utf-8"))
+            payload = json.loads(body.decode("utf-8"))
         except (ValueError, UnicodeDecodeError):
-            self.send_json(400, {"error": "Invalid JSON"})
-            return None
+            return json_response(400, {"error": "Invalid JSON"})
+        return handler(payload, bearer_token(authorization))
 
-    def bearer_token(self):
-        header = self.headers.get("Authorization", "")
-        return header[len("Bearer "):] if header.startswith("Bearer ") else ""
+    status, headers, content = json_response(405, {"error": "Method not allowed"})
+    return status, headers + [("Allow", "GET, POST")], content
 
-    def handle_login(self, payload):
-        chamber = payload.get("chamber") if isinstance(payload, dict) else None
-        password = payload.get("password") if isinstance(payload, dict) else None
-        if not isinstance(chamber, str) or not isinstance(password, str) or not check_password(chamber, password):
-            time.sleep(FAILED_LOGIN_DELAY_SECONDS)
-            self.send_json(401, {"error": "Invalid credentials"})
-            return
-        self.send_json(200, {"token": create_session(chamber), "chamber": chamber})
 
-    def handle_logout(self, payload):
-        end_session(self.bearer_token())
-        self.send_json(200, {"ok": True})
+def run_request(method, path, authorization, content_length, read_body):
+    """Size check, then handle_request, with the common headers added."""
+    try:
+        length = int(content_length or 0)
+    except ValueError:
+        length = -1
+    if length < 0 or length > MAX_BODY_BYTES:
+        status, headers, content = json_response(413, {"error": "Request too large"})
+    else:
+        body = read_body(length) if length else b""
+        try:
+            status, headers, content = handle_request(method, path, authorization or "", body)
+        except Exception as error:
+            print("Request failed:", method, path, repr(error))
+            status, headers, content = json_response(500, {"error": "Server error"})
+    headers = headers + COMMON_HEADERS + [("Content-Length", str(len(content)))]
+    return status, headers, content
 
-    def handle_save(self, payload):
-        chamber = session_chamber(self.bearer_token())
-        if not chamber:
-            self.send_json(401, {"error": "Please log in again"})
-            return
-        if not is_valid_payload(payload):
-            self.send_json(400, {"error": "Expected doctors and chambers lists"})
-            return
 
-        with data_lock:
-            current = read_data()
-            problem = find_save_problem(current, payload, chamber)
-            if problem == "outdated":
-                self.send_json(409, {"error": "The doctor list changed since this page loaded. "
-                                              "It has been reloaded; please make the change again."})
-                return
-            if problem:
-                self.send_json(403, {"error": problem})
-                return
-            current["doctors"] = payload["doctors"]  # lastReset and chambers are kept
-            write_data(current)
-        self.send_json(200, {"ok": True})
+# ---------- Way 1: WSGI (PythonAnywhere and other hosts) ----------
 
-    def send_json(self, status, body):
-        encoded = json.dumps(body).encode("utf-8")
+_prepared = False
+
+
+def application(environ, start_response):
+    global _prepared
+    if not _prepared:
+        prepare_data_dir()
+        _prepared = True
+    status, headers, content = run_request(
+        environ.get("REQUEST_METHOD", "GET"),
+        environ.get("PATH_INFO") or "/",
+        environ.get("HTTP_AUTHORIZATION", ""),
+        environ.get("CONTENT_LENGTH"),
+        environ["wsgi.input"].read,
+    )
+    start_response(f"{status} {HTTPStatus(status).phrase}", headers)
+    return [content]
+
+
+# ---------- Way 2: built-in server (this computer) ----------
+
+class RequestHandler(BaseHTTPRequestHandler):
+    def respond(self):
+        status, headers, content = run_request(
+            self.command, self.path, self.headers.get("Authorization", ""),
+            self.headers.get("Content-Length"), self.rfile.read,
+        )
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(encoded)))
+        for name, value in headers:
+            self.send_header(name, value)
         self.end_headers()
-        self.wfile.write(encoded)
+        self.wfile.write(content)
+
+    do_GET = do_POST = do_HEAD = do_PUT = do_DELETE = respond
 
 
 # ---------- Command line ----------
@@ -342,19 +532,18 @@ def command_set_password(chamber):
     if password != getpass.getpass("Type it again: "):
         sys.exit("Passwords did not match.")
     set_password(chamber, password)
-    print(f'Password saved for "{chamber}".')
+    print(f'Password saved for "{chamber}" in {ADMINS_FILE}.')
 
 
 def main():
     args = sys.argv[1:]
+    prepare_data_dir()
     if len(args) == 2 and args[0] == "--set-password":
         command_set_password(args[1])
         return
     if len(args) == 2 and args[0] == "--remove-admin":
-        admins = read_admins()
-        if admins.pop(args[1], None) is None:
+        if not remove_admin(args[1]):
             sys.exit(f'No admin login for "{args[1]}".')
-        write_json(ADMINS_FILE, admins)
         print(f'Removed admin login for "{args[1]}".')
         return
     if args == ["--list-admins"]:

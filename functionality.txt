@@ -139,5 +139,5 @@ Otherwise, patients can only be viewers and cannot edit anything.
    - 118 schedule entries have a day but no time (the spreadsheet gives none);
      they show "Time not given" until an admin adds the time.
    - No chamber has an address yet (shown automatically once added).
-   - server.py runs on this computer only (localhost). Putting it online
-     would need HTTPS in front of it.
+   - Online hosting: server.py is ready for PythonAnywhere (see README.md,
+     "Hosting on PythonAnywhere"); the account and web app are still to be set up.

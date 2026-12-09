@@ -5,3 +5,9 @@
 # Admin password hashes: never commit
 /admins.json
 *.tmp
+
+# Server files written while running
+/sessions.json
+/.lock
+/backups/
+__pycache__/

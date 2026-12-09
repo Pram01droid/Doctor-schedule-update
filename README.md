@@ -50,7 +50,57 @@ python3 server.py --list-admins
 python3 server.py --remove-admin "Modern, Jangipara"
 ```
 
-Restart the server after changing logins.
+Changes take effect straight away; no restart needed. A new password logs that chamber out everywhere.
+
+## Hosting on PythonAnywhere
+
+The same `server.py` runs as a PythonAnywhere web app, so admins can log in and edit on the live site. The free plan is enough. You need a PythonAnywhere account; below, `USERNAME` is your PythonAnywhere username.
+
+The live data lives in its own folder, `~/rcc-data`, outside the code folder. That way updating the code with `git pull` never touches the doctors' schedules or passwords. On first start, `~/rcc-data/output.json` is copied from the repo's `output.json`.
+
+**1. Get the code.** Open **Consoles → Bash** and run:
+
+```bash
+git clone https://github.com/Pram01droid/Doctor-schedule-update.git ~/Doctor-schedule-update
+echo 'export DATA_DIR=~/rcc-data' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**2. Create the web app.** Go to the **Web** tab, then **Add a new web app → Next → Manual configuration** (not Flask or Django), and pick the newest Python 3 version.
+
+**3. Point it at `server.py`.** On the Web tab, click the **WSGI configuration file** link (`/var/www/USERNAME_pythonanywhere_com_wsgi.py`), delete everything in it, paste this, change `USERNAME`, and save:
+
+```python
+import os
+import sys
+
+os.environ["DATA_DIR"] = "/home/USERNAME/rcc-data"
+sys.path.insert(0, "/home/USERNAME/Doctor-schedule-update")
+
+from server import application
+```
+
+**4. Turn on HTTPS.** On the Web tab, under **Security**, switch on **Force HTTPS**, so passwords are never sent unencrypted.
+
+**5. Start it.** Click the green **Reload** button and open `https://USERNAME.pythonanywhere.com`.
+
+**6. Add admin logins.** In the Bash console:
+
+```bash
+cd ~/Doctor-schedule-update
+python3 server.py --set-password "Modern, Jangipara"
+```
+
+Repeat for each chamber. No reload is needed.
+
+### Looking after the live site
+
+- **Update the code** after pushing changes to GitHub: in a Bash console run `cd ~/Doctor-schedule-update && git pull`, then click **Reload** on the Web tab.
+- **Keep it running:** a free web app is switched off after 3 months unless you log in and click **Run until 3 months from today** on the Web tab. PythonAnywhere emails a reminder first.
+- **Backups:** before the first change of each day, a copy of `output.json` is saved in `~/rcc-data/backups/` (the last 30 are kept). To undo a bad day, copy one of them over `~/rcc-data/output.json`.
+- **Get the latest data onto your computer:** download `~/rcc-data/output.json` from the **Files** tab.
+- **Errors:** the Web tab links to an **error log** and a **server log**.
+- **Weekly reset** runs at Sunday 23:55 India time (set `TIMEZONE` to change it). On PythonAnywhere it runs with the first visit after that time, before anyone sees the list.
 
 ## How data is stored
 
@@ -92,7 +142,8 @@ The data was built from `DOCTORS_SPLIT.xlsx` and cleaned up (day typos, day rang
 - Logging in gives a session token (8 hours) that every save must send.
 - The server checks each save: an admin can only add, edit or delete doctors at their own chamber, and only change their own chamber's times. A save from an out-of-date page is refused, and the page reloads the list.
 - Only the site's files are served; `admins.json` and `server.py` cannot be downloaded.
-- The server listens on this computer only (`127.0.0.1`). To put it online, run it behind HTTPS.
+- Logins are kept in `sessions.json` (only a hash of each token), so they survive a server restart.
+- `python3 server.py` listens on this computer only (`127.0.0.1`). Online, it runs on PythonAnywhere behind HTTPS.
 
 ## Files
 
@@ -101,7 +152,7 @@ The data was built from `DOCTORS_SPLIT.xlsx` and cleaned up (day typos, day rang
 | `index.html` | Page layout and pop-ups |
 | `styles.css` | Styles |
 | `script.js` | Page logic: filters, cards, admin forms |
-| `server.py` | Serves the site, handles login, saves `output.json`, runs the weekly reset |
+| `server.py` | Serves the site, handles login, saves `output.json`, runs the weekly reset. Runs locally or as a WSGI app on PythonAnywhere |
 | `output.json` | The doctor and chamber data |
 | `functionality.txt` | Feature list and current status |
 | `merge_departments.py`, `Y_output.json` | One-off helper and data used earlier to fill in departments |
