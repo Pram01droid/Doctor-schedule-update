@@ -10,7 +10,14 @@ It runs two ways, with the same code:
 - On PythonAnywhere:  as a WSGI web app ("application" below); see README.md
 
 Admin passwords are stored only as salted hashes in admins.json (kept out of git).
-Set or change a chamber's password (you will be asked to type it):
+Make a one-time invite code for a chamber; its person registers on the site with it
+and chooses their own password (also works as a password reset):
+    python3 server.py --invite "Modern, Jangipara"
+List open invites (chamber and expiry, never the codes):
+    python3 server.py --list-invites
+Cancel a chamber's open invites:
+    python3 server.py --cancel-invites "Modern, Jangipara"
+Set or change a chamber's password yourself (you will be asked to type it):
     python3 server.py --set-password "Modern, Jangipara"
 Remove a chamber's admin login:
     python3 server.py --remove-admin "Modern, Jangipara"
@@ -59,6 +66,7 @@ SEED_FILE = os.path.join(BASE_DIR, "output.json")
 DATA_FILE = os.path.join(DATA_DIR, "output.json")
 ADMINS_FILE = os.environ.get("ADMINS_FILE", os.path.join(DATA_DIR, "admins.json"))
 SESSIONS_FILE = os.path.join(DATA_DIR, "sessions.json")
+INVITES_FILE = os.path.join(DATA_DIR, "invites.json")
 LOCK_FILE = os.path.join(DATA_DIR, ".lock")
 BACKUP_DIR = os.path.join(DATA_DIR, "backups")
 TIMEZONE = os.environ.get("TIMEZONE", "Asia/Kolkata")
@@ -68,6 +76,8 @@ SESSION_HOURS = 8
 HASH_ITERATIONS = 200_000
 FAILED_LOGIN_DELAY_SECONDS = 1  # slows down password guessing
 MIN_PASSWORD_LENGTH = 8
+INVITE_DAYS = 7
+INVITE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"  # no 0/O, 1/I/L: easy to read out
 BACKUPS_KEPT = 30               # one copy of output.json per day of changes
 MAX_BODY_BYTES = 2_000_000
 
@@ -183,6 +193,65 @@ def remove_admin(chamber):
             return False
         write_json(ADMINS_FILE, admins, private=True)
     end_chamber_sessions(chamber)
+    return True
+
+
+# ---------- Invite codes ----------
+# A code lets one person register as the admin of one chamber, once, within
+# INVITE_DAYS. Only a hash of each code is stored, so invites.json reveals no codes.
+
+def normalize_code(code):
+    return "".join(ch for ch in code.upper() if ch.isalnum())
+
+
+def code_key(code):
+    return hashlib.sha256(normalize_code(code).encode("utf-8")).hexdigest()
+
+
+def read_live_invites():
+    """{code hash: {"chamber": ..., "expires": unix time}}, without expired ones."""
+    if not os.path.exists(INVITES_FILE):
+        return {}
+    now = time.time()
+    return {k: i for k, i in read_json(INVITES_FILE).items() if i.get("expires", 0) > now}
+
+
+def create_invite(chamber):
+    """Returns a new code such as RCC-7KQ4-M2XP."""
+    raw = "".join(secrets.choice(INVITE_ALPHABET) for _ in range(8))
+    code = f"RCC-{raw[:4]}-{raw[4:]}"
+    with locked():
+        invites = read_live_invites()
+        invites[code_key(code)] = {"chamber": chamber, "expires": time.time() + INVITE_DAYS * 86400}
+        write_json(INVITES_FILE, invites, private=True)
+    return code
+
+
+def cancel_invites(chamber):
+    """Removes a chamber's open invites; returns how many there were."""
+    with locked():
+        invites = read_live_invites()
+        kept = {k: i for k, i in invites.items() if i["chamber"] != chamber}
+        write_json(INVITES_FILE, kept, private=True)
+    return len(invites) - len(kept)
+
+
+def use_invite(chamber, code, password):
+    """If the code is open and for this chamber: set the password, close the
+    chamber's invites and return True."""
+    salt = secrets.token_bytes(16)
+    record = {"salt": salt.hex(), "hash": hash_password(password, salt, HASH_ITERATIONS),
+              "iterations": HASH_ITERATIONS}
+    with locked():
+        invites = read_live_invites()
+        invite = invites.get(code_key(code))
+        if not invite or not hmac.compare_digest(invite["chamber"], chamber):
+            return False
+        admins = read_admins()
+        admins[chamber] = record
+        write_json(ADMINS_FILE, admins, private=True)
+        write_json(INVITES_FILE, {k: i for k, i in invites.items() if i["chamber"] != chamber}, private=True)
+    end_chamber_sessions(chamber)  # a new password logs out old sessions
     return True
 
 
@@ -408,6 +477,20 @@ def handle_login(payload, token):
     return json_response(200, {"token": create_session(chamber), "chamber": chamber})
 
 
+def handle_register(payload, token):
+    fields = payload if isinstance(payload, dict) else {}
+    chamber, code, password = fields.get("chamber"), fields.get("code"), fields.get("password")
+    if not all(isinstance(v, str) for v in (chamber, code, password)):
+        return json_response(400, {"error": "Chamber, invite code and password are needed"})
+    if len(password) < MIN_PASSWORD_LENGTH:
+        return json_response(400, {"error": f"Password must be at least {MIN_PASSWORD_LENGTH} characters"})
+    if not use_invite(chamber, code, password):
+        time.sleep(FAILED_LOGIN_DELAY_SECONDS)  # slows down code guessing
+        return json_response(403, {"error": "This invite code is wrong, used or expired, "
+                                            "or is for a different chamber"})
+    return json_response(200, {"token": create_session(chamber), "chamber": chamber})
+
+
 def handle_logout(payload, token):
     end_session(token)
     return json_response(200, {"ok": True})
@@ -433,7 +516,8 @@ def handle_save(payload, token):
     return json_response(200, {"ok": True})
 
 
-POST_ROUTES = {"/api/login": handle_login, "/api/logout": handle_logout, "/api/save": handle_save}
+POST_ROUTES = {"/api/login": handle_login, "/api/register": handle_register,
+               "/api/logout": handle_logout, "/api/save": handle_save}
 
 
 def handle_request(method, path, authorization, body):
@@ -522,10 +606,23 @@ class RequestHandler(BaseHTTPRequestHandler):
 
 # ---------- Command line ----------
 
-def command_set_password(chamber):
-    known = {c["name"] for c in read_data()["chambers"]}
-    if chamber not in known:
-        print(f'Note: "{chamber}" is not a chamber in output.json, so this admin will see no doctors.')
+def loose(name):
+    return " ".join(name.lower().split())
+
+
+def find_chamber(typed, names=None):
+    """The exact chamber name for what was typed, ignoring case and extra spaces
+    (some names in the data end with a space). Exits with the list if none matches."""
+    names = [c["name"] for c in read_data()["chambers"]] if names is None else list(names)
+    matches = [n for n in names if loose(n) == loose(typed)]
+    if len(matches) != 1:
+        listed = "\n  ".join(sorted(names)) or "(none)"
+        sys.exit(f'"{typed}" does not match one chamber. Chambers:\n  {listed}')
+    return matches[0]
+
+
+def command_set_password(typed):
+    chamber = find_chamber(typed)
     password = getpass.getpass(f'New password for "{chamber}": ')
     if len(password) < MIN_PASSWORD_LENGTH:
         sys.exit(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
@@ -542,9 +639,27 @@ def main():
         command_set_password(args[1])
         return
     if len(args) == 2 and args[0] == "--remove-admin":
-        if not remove_admin(args[1]):
-            sys.exit(f'No admin login for "{args[1]}".')
-        print(f'Removed admin login for "{args[1]}".')
+        chamber = find_chamber(args[1], read_admins())
+        remove_admin(chamber)
+        print(f'Removed admin login for "{chamber}".')
+        return
+    if len(args) == 2 and args[0] == "--invite":
+        chamber = find_chamber(args[1])
+        code = create_invite(chamber)
+        print(f'Invite code for "{chamber}": {code}')
+        print(f"Valid once, for {INVITE_DAYS} days. On the site: Admin Login -> Register with an invite code.")
+        if chamber in read_admins():
+            print("This chamber already has a login; registering will replace its password.")
+        return
+    if args == ["--list-invites"]:
+        invites = sorted(read_live_invites().values(), key=lambda i: i["chamber"])
+        for invite in invites:
+            print(f'{invite["chamber"]}  (expires {datetime.fromtimestamp(invite["expires"]):%d %b %Y %H:%M})')
+        print("" if invites else "No open invites.", end="")
+        return
+    if len(args) == 2 and args[0] == "--cancel-invites":
+        chamber = find_chamber(args[1])
+        print(f'Cancelled {cancel_invites(chamber)} invite(s) for "{chamber}".')
         return
     if args == ["--list-admins"]:
         print("\n".join(sorted(read_admins())) or "No admin logins yet.")

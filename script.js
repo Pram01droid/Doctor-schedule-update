@@ -118,6 +118,10 @@ class DoctorManagementSystem {
         document.getElementById('patient-view-btn').addEventListener('click', () => this.loginAsPatient());
         document.getElementById('login-form').addEventListener('submit', (e) => this.handleAdminLogin(e));
         document.getElementById('cancel-login').addEventListener('click', () => this.hideModal('login-modal'));
+        document.getElementById('register-form').addEventListener('submit', (e) => this.handleRegister(e));
+        document.getElementById('cancel-register').addEventListener('click', () => this.hideModal('login-modal'));
+        document.getElementById('show-register').addEventListener('click', () => this.showLoginForm('register'));
+        document.getElementById('show-login').addEventListener('click', () => this.showLoginForm('login'));
         document.getElementById('logout-btn').addEventListener('click', () => this.logout());
 
         // Admin panel
@@ -167,7 +171,71 @@ class DoctorManagementSystem {
     }
 
     showLoginModal() {
+        this.showLoginForm('login');
         this.showModal('login-modal');
+    }
+
+    /** Switches the login pop-up between the login form and the register form. */
+    showLoginForm(which) {
+        const register = which === 'register';
+        document.getElementById('login-form').classList.toggle('hidden', register);
+        document.getElementById('register-form').classList.toggle('hidden', !register);
+        document.getElementById('login-modal-title').textContent = register ? 'Register as Chamber Admin' : 'Admin Login';
+        if (register) {
+            // Every chamber can register; the invite code decides who may
+            const select = document.getElementById('register-chamber');
+            const chosen = select.value;
+            select.innerHTML = '<option value="">-- Select Chamber --</option>' +
+                this.chambersData.map(c => c.name).filter(Boolean).sort()
+                    .map(name => `<option value="${this.escapeHtml(name)}">${this.escapeHtml(name)}</option>`).join('');
+            select.value = chosen;
+        }
+    }
+
+    async handleRegister(e) {
+        e.preventDefault();
+        const chamber = document.getElementById('register-chamber').value;
+        const codeInput = document.getElementById('register-code');
+        const passwordInput = document.getElementById('register-password');
+        const againInput = document.getElementById('register-password-again');
+
+        if (passwordInput.value.length < 8) {
+            this.showError('Password must be at least 8 characters');
+            return;
+        }
+        if (passwordInput.value !== againInput.value) {
+            this.showError('The two passwords do not match');
+            return;
+        }
+
+        let response, result = {};
+        try {
+            response = await fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chamber, code: codeInput.value, password: passwordInput.value })
+            });
+            result = await response.json().catch(() => ({}));
+        } catch (error) {
+            console.error('Error registering:', error);
+            this.showError('Could not reach the server. Please try again.');
+            return;
+        }
+        passwordInput.value = '';
+        againInput.value = '';
+
+        if (!response.ok || !result.token) {
+            this.showError(result.error || 'Registration failed');
+            return;
+        }
+        codeInput.value = '';
+        this.authToken = result.token;
+        this.currentUser = 'admin';
+        this.currentAdminChamber = chamber;
+        await this.populateChamberOptions(); // the new login appears in the login list
+        this.hideModal('login-modal');
+        this.showAdminPanel();
+        this.showSuccess(`Registered! You are logged in as admin for ${chamber}. Use this password from now on.`);
     }
 
     async handleAdminLogin(e) {

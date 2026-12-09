@@ -116,7 +116,7 @@
     <div id="login-modal" class="modal hidden">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Admin Login</h3>
+                <h3 id="login-modal-title">Admin Login</h3>
                 <span class="close">&times;</span>
             </div>
             <div class="modal-body">
@@ -135,6 +135,34 @@
                         <button type="submit" class="btn-primary">Login</button>
                         <button type="button" class="btn-secondary" id="cancel-login">Cancel</button>
                     </div>
+                    <p class="form-switch">New chamber admin? <button type="button" class="link-button" id="show-register">Register with an invite code</button></p>
+                </form>
+
+                <form id="register-form" class="hidden">
+                    <p class="form-note">Use the one-time invite code you were given for your chamber, then choose your own password.</p>
+                    <div class="form-group">
+                        <label for="register-chamber">Chamber Name:</label>
+                        <select id="register-chamber" required>
+                            <option value="">-- Select Chamber --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-code">Invite Code:</label>
+                        <input type="text" id="register-code" placeholder="RCC-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">New Password (at least 8 characters):</label>
+                        <input type="password" id="register-password" minlength="8" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password-again">Type the Password Again:</label>
+                        <input type="password" id="register-password-again" minlength="8" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Register</button>
+                        <button type="button" class="btn-secondary" id="cancel-register">Cancel</button>
+                    </div>
+                    <p class="form-switch">Already registered? <button type="button" class="link-button" id="show-login">Back to login</button></p>
                 </form>
             </div>
         </div>

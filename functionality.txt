@@ -120,10 +120,15 @@ Otherwise, patients can only be viewers and cannot edit anything.
 4. Choosing a doctor sets the department filter automatically ............. [DONE]
 
 // Register as admin
-   - Login through a pop-up (Modal), no self-registration ................. [DONE]
-   - Passwords set by me per chamber, stored only as salted hashes in
-     admins.json (not in git). Set one with:
-         python3 server.py --set-password "Chamber name"
+   - Login through a pop-up (Modal) ...................................... [DONE]
+   - Register with an invite code (added 9 Dec 2026) ...................... [DONE]
+     I make a one-time code per chamber:  python3 server.py --invite "Chamber name"
+     and send it to that chamber's person. On the site: Admin Login ->
+     "Register with an invite code" -> chamber + code + own password.
+     Code works once, only for that chamber, for 7 days. A new code also
+     resets a forgotten password. No open sign-up without a code.
+   - Passwords stored only as salted hashes in admins.json (not in git).
+     I can still set one myself:  python3 server.py --set-password "Chamber name"
    - Saves need a login session; the server only accepts changes to the
      admin's own chamber, and refuses saves from an out-of-date page ....... [DONE]
    - Patients can only view .............................................. [DONE]

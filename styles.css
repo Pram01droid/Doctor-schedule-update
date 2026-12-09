@@ -854,3 +854,40 @@ input:focus, select:focus {
         margin: 0.2rem 0 0;
     }
 }
+
+/* Login pop-up: switch between login and register */
+.form-switch {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    text-align: center;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-button:hover {
+    color: var(--primary-hover);
+    background: none;
+    transform: none;
+    box-shadow: none;
+}
+
+#register-code {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#register-form .form-note {
+    margin-bottom: 1rem;
+}

@@ -13,7 +13,7 @@ A small website for the Rajbalhat Cultural Circle (RCC) area that lists doctors,
   - one row per day in week order, with that day's times, and today highlighted
 
 **For chamber admins**
-- Log in with the chamber name and password.
+- Register once with an invite code from the site owner, choosing their own password; after that, log in with the chamber name and password.
 - See the doctors at their own chamber ("View All Doctors" shows everyone, read-only).
 - **Add New Doctor**: name, department, chambers, and default days and times.
 - **Edit Info**: change a doctor's name or department.
@@ -37,10 +37,33 @@ Opening `index.html` directly will not work: the page needs `server.py` to load 
 
 ## Admin logins
 
-There is no sign-up. Admin logins are set on the computer running the server, one per chamber. The chamber name must match a chamber in `output.json` exactly.
+Each chamber has one admin login. Nobody can sign up without an invite code from you, so only the person you choose can become a chamber's admin.
+
+**Invite codes (usual way).** Make a code for the chamber and send it to that chamber's person:
 
 ```bash
-# Set or change a chamber's password (you will be asked to type it twice, at least 8 characters)
+python3 server.py --invite "Modern, Jangipara"
+# Invite code for "Modern, Jangipara": RCC-7KQ4-M2XP
+```
+
+They open the site, click **Admin Login → Register with an invite code**, pick their chamber, enter the code and choose their own password (at least 8 characters). They are logged in straight away, and use that password from then on. You never see their password.
+
+- A code works **once**, only for **that chamber**, and expires after **7 days**.
+- Only a hash of each code is stored (`invites.json`), so the file does not reveal codes.
+- **Forgotten password?** Make a new invite for the chamber. Registering with it replaces the old password and logs the chamber out everywhere.
+
+```bash
+# List open invites (chamber and expiry; codes are never shown again)
+python3 server.py --list-invites
+
+# Cancel a chamber's open invites (e.g. a code was sent to the wrong person)
+python3 server.py --cancel-invites "Modern, Jangipara"
+```
+
+**Other commands.** Chamber names can be typed in any case and with or without extra spaces; if one does not match, the command lists the real names.
+
+```bash
+# Set or change a chamber's password yourself (you will be asked to type it twice)
 python3 server.py --set-password "Modern, Jangipara"
 
 # List chambers that have an admin login
@@ -84,14 +107,14 @@ from server import application
 
 **5. Start it.** Click the green **Reload** button and open `https://USERNAME.pythonanywhere.com`.
 
-**6. Add admin logins.** In the Bash console:
+**6. Invite the chamber admins.** In the Bash console, make a code for each chamber and send it to that chamber's person (see [Admin logins](#admin-logins)):
 
 ```bash
 cd ~/Doctor-schedule-update
-python3 server.py --set-password "Modern, Jangipara"
+python3 server.py --invite "Modern, Jangipara"
 ```
 
-Repeat for each chamber. No reload is needed.
+No reload is needed.
 
 ### Looking after the live site
 

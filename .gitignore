@@ -11,3 +11,4 @@
 /.lock
 /backups/
 __pycache__/
+/invites.json
