@@ -65,3 +65,79 @@ I have to enter the admins usernames based on chamber names and give the passwor
 now the admins will be able to login as "admin". and for user==admin, the page to wdit doctors
 details will be visible.
 Otherwise, patients can only be viewers and cannot edit anything.
+
+
+// ======================================================================
+// STATUS (updated 9 Dec 2026)
+// [DONE] = implemented and tested, [PARTIAL] = works with a limit noted
+// ======================================================================
+
+// Requirements
+1. Admins/Patients can see the list of doctors ............................ [DONE]
+   - Patients: "Continue as Patient" shows every doctor, read-only.
+   - Filters: Department, Doctor, Chamber, Day and Time (Morning / Afternoon /
+     Evening / On appointment). Chamber, day and time must match the same
+     time slot, e.g. "Inja Pharmacy + Monday + Morning".
+   - Each card shows doctor name, department, and one panel per chamber with
+     its phone numbers and that chamber's own days and times.
+2. Admins see the doctors of their own chamber only ......................... [DONE]
+   - "View All Doctors" button still lets an admin look at everyone (read-only
+     for doctors outside their chamber).
+3. Admins can Create/Edit/Delete doctors and schedules of their chamber ..... [DONE]
+   - Add New Doctor: name, department (suggests existing ones), chambers as
+     checkboxes (own chamber always ticked), default availability.
+   - Edit Info: change name and department.
+   - Edit Schedule: only the admin's own chamber's times; other chambers' times
+     are never touched.
+   - Delete doctor (with confirmation).
+4. Availability resets to defaultavailability every Sunday 23:55 ........... [DONE]
+   - Runs in server.py and is saved to output.json. If the server was off at
+     23:55, the reset runs as soon as it starts again ("lastReset" field).
+
+// Elaboration of point 3 (schedule pop-up)
+   - List sorted by day (and times within a day) .......................... [DONE]
+   - Delete button per item, removes and saves straight away .............. [DONE]
+   - Add button at the bottom opens an in-place day + time form; it saves as
+     soon as you click anywhere outside the form in the pop-up ............. [DONE]
+   - Half-filled entry asks for the missing part; "Done" closes the pop-up.
+
+// Coding part Requirements
+1. HTML, CSS and JavaScript in separate files ............................. [DONE]
+   index.html, styles.css, script.js (+ server.py for saving and login)
+2. .json file used as the database ........................................ [DONE]
+   output.json is read by the page and written back by server.py.
+3. Simple, refactored, commented code ..................................... [DONE]
+   Shared helpers for filters, schedule lists, time and phone formatting.
+
+// Smoothening the experience
+1. Search with name autofill + drop-down .................................. [DONE] (Select2)
+2. Contact numbers for the chambers ....................................... [DONE]
+   Each number is a separate tap-to-call button; shorthand like
+   "8609004549/50/69" is expanded; WhatsApp numbers are labelled.
+   (Upasham Dotors Chamber still has no number in the data.)
+3. Time as am/pm instead of 24-hour ....................................... [DONE]
+   All times shown in one style: "9 AM", "1:30 PM", "12 PM - 1:30 PM".
+4. Choosing a doctor sets the department filter automatically ............. [DONE]
+
+// Register as admin
+   - Login through a pop-up (Modal), no self-registration ................. [DONE]
+   - Passwords set by me per chamber, stored only as salted hashes in
+     admins.json (not in git). Set one with:
+         python3 server.py --set-password "Chamber name"
+   - Saves need a login session; the server only accepts changes to the
+     admin's own chamber, and refuses saves from an out-of-date page ....... [DONE]
+   - Patients can only view .............................................. [DONE]
+
+// Data clean-up done (from DOCTORS_SPLIT.xlsx)
+   - Admin chamber names now match output.json.
+   - Fixed bad day values (typos, "Monday to Thursday", "Everyday", "??").
+   - Every schedule time is linked to its chamber.
+   - Blank times filled from the spreadsheet's day groups where a time was given.
+   - Removed empty doctor #16 and empty chamber #10.
+
+// Still open
+   - 118 schedule entries have a day but no time (the spreadsheet gives none);
+     they show "Time not given" until an admin adds the time.
+   - No chamber has an address yet (shown automatically once added).
+   - server.py runs on this computer only (localhost). Putting it online
+     would need HTTPS in front of it.
