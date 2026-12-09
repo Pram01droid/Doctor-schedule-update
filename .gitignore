@@ -2,3 +2,6 @@
 /demo.html
 /demo_2.html
 /prev_script.js
+# Admin password hashes: never commit
+/admins.json
+*.tmp

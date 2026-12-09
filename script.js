@@ -26,13 +26,9 @@ class DoctorManagementSystem {
         this.newDoctorDraft = []; // default availability typed into the Add New Doctor form
         this.updatingFilters = false; // Flag to prevent recursive updates
         
-        // Admin credentials (in real app, this would be server-side)
-        // Keys must match chamber names in output.json exactly
-        this.adminCredentials = {
-            'Health Point Nursing Home (Prabir Hazra)': 'admin123',
-            'Modern, Jangipara': 'admin456',
-            'RCC Medical Center': 'admin789'
-        };
+        // Admin passwords are checked by server.py; after login it gives a session
+        // token, kept only in memory, that every save must send
+        this.authToken = null;
         
         this.init();
     }
@@ -55,7 +51,7 @@ class DoctorManagementSystem {
             const data = await response.json();
             this.doctorsData = data.doctors || [];
             this.chambersData = data.chambers || [];
-            this.populateChamberOptions();
+            await this.populateChamberOptions();
         } catch (error) {
             console.error('Error loading data:', error);
             throw error;
@@ -67,26 +63,48 @@ class DoctorManagementSystem {
      * Returns true when the file was saved.
      */
     async saveData() {
+        let response;
         try {
-            const response = await fetch('/api/save', {
+            response = await fetch('/api/save', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this.authToken}` },
                 body: JSON.stringify({ doctors: this.doctorsData, chambers: this.chambersData })
             });
-            if (!response.ok) throw new Error(`Server replied ${response.status}`);
-            return true;
         } catch (error) {
             console.error('Error saving data:', error);
-            this.showError('Could not save to output.json. Is server.py running? Changes are only on this page.');
+            this.showError('Could not reach server.py. Is it running? Changes are only on this page.');
             return false;
         }
+        if (response.ok) return true;
+
+        const message = (await response.json().catch(() => ({}))).error || `Server replied ${response.status}`;
+        if (response.status === 401) {
+            // Session ended (expired or server restarted)
+            this.logout(false);
+            this.showError('Your login has ended. Please log in again; the last change was not saved.');
+        } else if (response.status === 409) {
+            // Someone else saved, or the weekly reset ran: load the current list
+            await this.loadData();
+            this.showAdminPanel();
+            this.showError(message);
+        } else {
+            this.showError(`Not saved: ${message}`);
+        }
+        return false;
     }
 
-    populateChamberOptions() {
+    /** Fills the login list with chambers that have an admin login on the server. */
+    async populateChamberOptions() {
         const chamberSelect = document.getElementById('username');
         chamberSelect.innerHTML = '<option value="">-- Select Chamber --</option>';
-        
-        Object.keys(this.adminCredentials).forEach(chamber => {
+
+        let chambers = [];
+        try {
+            chambers = (await (await fetch('/api/admin-chambers')).json()).chambers || [];
+        } catch (error) {
+            console.error('Error loading admin chambers:', error);
+        }
+        chambers.forEach(chamber => {
             const option = document.createElement('option');
             option.value = chamber;
             option.textContent = chamber;
@@ -155,9 +173,25 @@ class DoctorManagementSystem {
     async handleAdminLogin(e) {
         e.preventDefault();
         const chamber = document.getElementById('username').value;
-        const password = document.getElementById('password').value;
+        const passwordInput = document.getElementById('password');
 
-        if (this.adminCredentials[chamber] && this.adminCredentials[chamber] === password) {
+        let result = null;
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chamber, password: passwordInput.value })
+            });
+            if (response.ok) result = await response.json();
+        } catch (error) {
+            console.error('Error logging in:', error);
+            this.showError('Could not reach server.py. Is it running?');
+            return;
+        }
+        passwordInput.value = ''; // do not leave the password in the page
+
+        if (result && result.token) {
+            this.authToken = result.token;
             this.currentUser = 'admin';
             this.currentAdminChamber = chamber;
             this.hideModal('login-modal');
@@ -174,11 +208,20 @@ class DoctorManagementSystem {
         this.showPatientView();
     }
 
-    logout() {
+    logout(showMessage = true) {
+        if (this.authToken) {
+            // Tell the server to end the session; the page logs out either way
+            fetch('/api/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this.authToken}` },
+                body: '{}'
+            }).catch(() => {});
+        }
+        this.authToken = null;
         this.currentUser = null;
         this.currentAdminChamber = null;
         this.showLoginSection();
-        this.showInfo('Logged out successfully');
+        if (showMessage) this.showInfo('Logged out successfully');
     }
 
     // Admin Panel
