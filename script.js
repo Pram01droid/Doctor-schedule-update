@@ -3,6 +3,9 @@
  * Features: Admin login, chamber-specific management, schedule editing, modern UI
  */
 
+// Week order, used for sorting days in filters and schedules
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
 class DoctorManagementSystem {
     constructor() {
         this.doctorsData = [];
@@ -192,6 +195,41 @@ class DoctorManagementSystem {
         );
     }
 
+    // Schedule helpers: every schedule entry is { chamber, day, time: [...] }
+
+    /** Schedule entries of a doctor at one chamber, or at all chambers when chamber is empty. */
+    getSchedule(doctor, chamber = '') {
+        return (doctor.weekavailability || []).filter(entry => !chamber || entry.chamber === chamber);
+    }
+
+    /** A doctor's chamber names, skipping empty ones left by blank spreadsheet rows. */
+    getChambers(doctor) {
+        return (doctor.chambers || []).filter(Boolean);
+    }
+
+    /** Current values of the four filter dropdowns. */
+    getFilterValues() {
+        return {
+            department: $('#department').val() || '',
+            doctorName: $('#doctor').val() || '',
+            chamber: $('#chamber').val() || '',
+            day: $('#day-filter').val() || ''
+        };
+    }
+
+    /**
+     * True when the doctor passes every active filter.
+     * Chamber and day must match the same schedule entry, so
+     * "Monday + Inja Pharmacy" only finds doctors who are at Inja Pharmacy on Monday.
+     */
+    matchesFilters(doctor, { department, doctorName, chamber, day }) {
+        if (department && doctor.department !== department) return false;
+        if (doctorName && doctor.name !== doctorName) return false;
+        if (chamber && !(doctor.chambers || []).includes(chamber)) return false;
+        if (day && !this.getSchedule(doctor, chamber).some(entry => entry.day === day)) return false;
+        return true;
+    }
+
     viewAllDoctors() {
         this.populateFilters();
         document.getElementById('filters').classList.remove('hidden');
@@ -250,9 +288,10 @@ class DoctorManagementSystem {
         if (!doctor) return;
 
         this.editingDoctorId = doctorId;
-        // Edit a copy so Cancel throws the changes away
-        this.scheduleDraft = JSON.parse(JSON.stringify(doctor.weekavailability || []));
-        document.getElementById('schedule-modal-title').textContent = `Edit Schedule - ${doctor.name}`;
+        // Admins edit only their own chamber's times. Edit a copy so Cancel throws the changes away
+        this.scheduleDraft = JSON.parse(JSON.stringify(this.getSchedule(doctor, this.currentAdminChamber)));
+        document.getElementById('schedule-modal-title').textContent =
+            `Edit Schedule - ${doctor.name} at ${this.currentAdminChamber}`;
         this.populateScheduleEditor();
         this.showModal('schedule-modal');
     }
@@ -315,12 +354,11 @@ class DoctorManagementSystem {
                 existingDay.time.push(time);
             }
         } else {
-            this.scheduleDraft.push({ day: day, time: [time] });
+            this.scheduleDraft.push({ chamber: this.currentAdminChamber, day: day, time: [time] });
         }
 
         // Sort by day
-        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-        this.scheduleDraft.sort((a, b) => days.indexOf(a.day) - days.indexOf(b.day));
+        this.scheduleDraft.sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day));
 
         this.populateScheduleEditor();
         
@@ -333,9 +371,14 @@ class DoctorManagementSystem {
         const doctor = this.doctorsData.find(d => d.id === this.editingDoctorId);
         if (!doctor) return;
 
-        // The saved schedule becomes both this week's and the default
-        doctor.weekavailability = JSON.parse(JSON.stringify(this.scheduleDraft));
-        doctor.defaultavailability = JSON.parse(JSON.stringify(this.scheduleDraft));
+        // Replace this chamber's times in both this week's and the default schedule;
+        // times at the doctor's other chambers stay as they are
+        const chamber = this.currentAdminChamber;
+        const withDraft = schedule => (schedule || [])
+            .filter(entry => entry.chamber !== chamber)
+            .concat(JSON.parse(JSON.stringify(this.scheduleDraft)));
+        doctor.weekavailability = withDraft(doctor.weekavailability);
+        doctor.defaultavailability = withDraft(doctor.defaultavailability);
         this.hideModal('schedule-modal');
         this.displayDoctors(this.getChamberDoctors());
         if (await this.saveData()) {
@@ -413,7 +456,6 @@ class DoctorManagementSystem {
         const chamberValue = $('#chamber').val() || '';
         const dayValue = $('#day-filter').val() || '';
         
-        console.log('Filter update:', { changedFilter, departmentValue, doctorValue, chamberValue, dayValue });
 
         // Get base dataset (admin sees only their chamber doctors, patient sees all)
         let baseDoctors = this.currentUser === 'admin' ? this.getChamberDoctors() : this.doctorsData;
@@ -431,15 +473,9 @@ class DoctorManagementSystem {
         const availableChambers = new Set();
         const availableDays = new Set();
 
-        // Start with all base doctors and filter them progressively
-        let filteredDoctors = baseDoctors.filter(doctor => {
-            // Apply all active filters
-            if (departmentValue && doctor.department !== departmentValue) return false;
-            if (doctorValue && doctor.name !== doctorValue) return false;
-            if (chamberValue && (!doctor.chambers || !doctor.chambers.includes(chamberValue))) return false;
-            if (dayValue && (!doctor.weekavailability || !doctor.weekavailability.some(s => s.day === dayValue))) return false;
-            return true;
-        });
+        // Keep the doctors that match every active filter
+        const filters = this.getFilterValues();
+        const filteredDoctors = baseDoctors.filter(doctor => this.matchesFilters(doctor, filters));
 
         // Build available options from filtered doctors
         // filteredDoctors contains doctors that match current filter criteria
@@ -450,21 +486,15 @@ class DoctorManagementSystem {
             // Add all doctor names from filtered doctors
             availableDoctors.set(doctor.name, doctor.department);
 
-            // Add all chambers from filtered doctors
-            if (doctor.chambers && doctor.chambers.length > 0) {
-                doctor.chambers.forEach(chamber => {
+            // Chambers: with a day chosen, only chambers the doctor visits on that day
+            this.getChambers(doctor).forEach(chamber => {
+                if (!dayValue || this.getSchedule(doctor, chamber).some(entry => entry.day === dayValue)) {
                     availableChambers.add(chamber);
-                });
-            }
+                }
+            });
 
-            // Add all days from filtered doctors
-            if (doctor.weekavailability && doctor.weekavailability.length > 0) {
-                doctor.weekavailability.forEach(schedule => {
-                    if (schedule.day) {
-                        availableDays.add(schedule.day);
-                    }
-                });
-            }
+            // Days: with a chamber chosen, only days the doctor is at that chamber
+            this.getSchedule(doctor, chamberValue).forEach(entry => availableDays.add(entry.day));
         });
 
         // If filter was cleared, reset dependent filters
@@ -487,47 +517,17 @@ class DoctorManagementSystem {
         const chamberValueToUse = availableChambers.has(chamberValue) ? chamberValue : '';
         const dayValueToUse = availableDays.has(dayValue) ? dayValue : '';
 
-        console.log('Available options:', {
-            departments: [...availableDepartments],
-            doctors: [...availableDoctors.keys()],
-            chambers: [...availableChambers],
-            days: [...availableDays]
-        });
-
         this.populateDropdown('department', [...availableDepartments].sort(), deptValueToUse);
         this.populateDropdown('doctor', [...availableDoctors.keys()].sort(), doctorValueToUse);
         this.populateDropdown('chamber', [...availableChambers].sort(), chamberValueToUse);
-        this.populateDropdown('day-filter', [...availableDays].sort(), dayValueToUse);
+        this.populateDropdown('day-filter', [...availableDays].sort((a, b) => DAYS.indexOf(a) - DAYS.indexOf(b)), dayValueToUse);
 
         // Update sidebar when filters change (but only if we're not in the middle of an update)
         if (changedFilter) {
-            // Get current filter values
-            const deptValue = $('#department').val() || '';
-            const doctorValue = $('#doctor').val() || '';
-            const chamberValue = $('#chamber').val() || '';
-            const dayValue = $('#day-filter').val() || '';
-            
             // Only update sidebar if at least one filter is active
-            if (deptValue || doctorValue || chamberValue || dayValue) {
-                let sidebarFilteredDoctors = this.currentUser === 'admin' ? this.getChamberDoctors() : this.doctorsData;
-                
-                if (deptValue) {
-                    sidebarFilteredDoctors = sidebarFilteredDoctors.filter(d => d.department === deptValue);
-                }
-                if (doctorValue) {
-                    sidebarFilteredDoctors = sidebarFilteredDoctors.filter(d => d.name === doctorValue);
-                }
-                if (chamberValue) {
-                    sidebarFilteredDoctors = sidebarFilteredDoctors.filter(d => 
-                        d.chambers && d.chambers.includes(chamberValue)
-                    );
-                }
-                if (dayValue) {
-                    sidebarFilteredDoctors = sidebarFilteredDoctors.filter(d => 
-                        d.weekavailability && d.weekavailability.some(s => s.day === dayValue)
-                    );
-                }
-                
+            const current = this.getFilterValues();
+            if (current.department || current.doctorName || current.chamber || current.day) {
+                const sidebarFilteredDoctors = baseDoctors.filter(doctor => this.matchesFilters(doctor, current));
                 this.updateChamberSidebar(sidebarFilteredDoctors);
             } else {
                 // No filters active, show all chambers
@@ -548,47 +548,6 @@ class DoctorManagementSystem {
         }
 
         this.updatingFilters = false; // Re-enable filter updates after all dependent updates
-    }
-
-    updateFilters(filterType, value) {
-        if (this.updatingFilters) return; // Prevent recursive updates
-        this.updatingFilters = true;
-
-        // Filter logic
-        const filteredDoctors = this.doctorsData.filter((doctor) => {
-            if (filterType === 'department' && value) {
-                return doctor.department === value || (!doctor.department && value === 'General');
-            }
-            if (filterType === 'doctor' && value) {
-                return doctor.name === value;
-            }
-            if (filterType === 'chamber' && value) {
-                return doctor.chambers.includes(value);
-            }
-            if (filterType === 'day' && value) {
-                return doctor.weekavailability.some((slot) => slot.day === value);
-            }
-            return true;
-        });
-
-        // Update dropdown options dynamically
-        this.updateDropdownOptions('departmentFilter', [
-            ...new Set(
-                filteredDoctors.map((d) => d.department || 'General') // Use "General" for empty departments
-            ),
-        ]);
-        this.updateDropdownOptions('doctorFilter', [...new Set(filteredDoctors.map((d) => d.name))]);
-        this.updateDropdownOptions('chamberFilter', [
-            ...new Set(filteredDoctors.flatMap((d) => d.chambers)),
-        ]);
-        this.updateDropdownOptions('dayFilter', [
-            ...new Set(filteredDoctors.flatMap((d) => d.weekavailability.map((a) => a.day))),
-        ]);
-
-        // Set the selected value in the dropdown
-        document.getElementById(`${filterType}Filter`).value = value;
-
-        this.updatingFilters = false;
     }
 
     populateDropdown(selectId, options, preserveValue = null) {
@@ -658,32 +617,9 @@ class DoctorManagementSystem {
     }
 
     searchDoctors() {
-        const department = document.getElementById('department').value;
-        const doctor = document.getElementById('doctor').value;
-        const chamber = document.getElementById('chamber').value;
-        const day = document.getElementById('day-filter').value;
-
-        let filteredDoctors = this.currentUser === 'admin' ? this.getChamberDoctors() : this.doctorsData;
-
-        if (department) {
-            filteredDoctors = filteredDoctors.filter(d => d.department === department);
-        }
-
-        if (doctor) {
-            filteredDoctors = filteredDoctors.filter(d => d.name === doctor);
-        }
-
-        if (chamber) {
-            filteredDoctors = filteredDoctors.filter(d => 
-                d.chambers && d.chambers.includes(chamber)
-            );
-        }
-
-        if (day) {
-            filteredDoctors = filteredDoctors.filter(d => 
-                d.weekavailability && d.weekavailability.some(s => s.day === day)
-            );
-        }
+        const filters = this.getFilterValues();
+        const baseDoctors = this.currentUser === 'admin' ? this.getChamberDoctors() : this.doctorsData;
+        const filteredDoctors = baseDoctors.filter(doctor => this.matchesFilters(doctor, filters));
 
         this.displayDoctors(filteredDoctors);
         this.updateChamberSidebar(filteredDoctors);
@@ -701,9 +637,7 @@ class DoctorManagementSystem {
         // Get unique chambers from filtered doctors
         const chamberNames = new Set();
         filteredDoctors.forEach(doctor => {
-            if (doctor.chambers && doctor.chambers.length > 0) {
-                doctor.chambers.forEach(chamber => chamberNames.add(chamber));
-            }
+            this.getChambers(doctor).forEach(chamber => chamberNames.add(chamber));
         });
 
         if (chamberNames.size === 0) {
@@ -793,10 +727,9 @@ class DoctorManagementSystem {
         const card = document.createElement('div');
         card.className = 'doctor-card';
 
-        const availabilityByDay = this.formatAvailabilityByDay(doctor);
-
-        const chambersHtml = doctor.chambers && doctor.chambers.length > 0
-            ? doctor.chambers.map(chamber => {
+        const chambers = this.getChambers(doctor);
+        const chambersHtml = chambers.length > 0
+            ? chambers.map(chamber => {
                 const info = this.getChamberInfo(chamber);
                 const phones = info.phone.length > 0 ? info.phone.join(', ') : 'N/A';
                 const address = info.address || chamber;
@@ -805,7 +738,7 @@ class DoctorManagementSystem {
                         <div class="chamber-name">${chamber}</div>
                         <div class="chamber-detail">Phone: ${phones}</div>
                         <div class="chamber-detail">Location: ${address}</div>
-                        <div class="chamber-detail">Availability: ${availabilityByDay}</div>
+                        <div class="chamber-detail">Availability: ${this.formatAvailabilityByDay(doctor, chamber)}</div>
                     </div>
                 `;
             }).join('') : '<div class="chamber-detail">No chambers assigned</div>';
@@ -871,13 +804,18 @@ class DoctorManagementSystem {
         }).join(', ');
     }
 
-    formatAvailabilityByDay(doctor) {
-        if (!doctor.weekavailability || doctor.weekavailability.length === 0) {
+    /** Days and times of a doctor at one chamber, e.g. "Monday: 9 AM | Thursday: 10.00 AM". */
+    formatAvailabilityByDay(doctor, chamber) {
+        const schedule = this.getSchedule(doctor, chamber);
+        if (schedule.length === 0) {
             // A doctor with no fixed days may carry a note such as "On appointment"
-            return doctor.note || 'No schedule set';
+            return doctor.note || 'Days not known';
         }
-        return doctor.weekavailability
-            .map(slot => `${slot.day}: ${this.formatTimeArray(slot.time)}`)
+        return schedule
+            .map(slot => {
+                const times = this.formatTimeArray(slot.time.filter(Boolean));
+                return times ? `${slot.day}: ${times}` : slot.day;
+            })
             .join(' | ');
     }
 
