@@ -1440,16 +1440,6 @@
       ]
     },
     {
-      "id": 16,
-      "name": "",
-      "department": "",
-      "chambers": [
-        null
-      ],
-      "weekavailability": [],
-      "defaultavailability": []
-    },
-    {
       "id": 17,
       "name": "Dr. Barun Malik",
       "department": "MEDICINE",
@@ -5124,12 +5114,6 @@
       "phone": [
         "9732761016/9088628668"
       ]
-    },
-    {
-      "id": 10,
-      "name": null,
-      "address": "",
-      "phone": []
     },
     {
       "id": 11,
