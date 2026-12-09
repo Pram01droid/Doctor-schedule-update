@@ -1,4114 +1,4114 @@
 {
-    "doctors": [
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Dr. Prof. S.N. Laha",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
         {
-            "id": 1,
-            "name": "Dr. Prof. S.N. Laha",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2PM - 4 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2PM - 4 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 2,
-            "name": "Dr. Prabhas Das",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Modern, Jangipara",
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9 AM"
-                    ]
-                },
-                {
-                    "day": "On",
-                    "time": [
-                        "appointment Tuesday"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12 PM 1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "5 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "10AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "8.00 AM - 9.00 AM"
-                    ]
-                },
-                {
-                    "day": "12.00",
-                    "time": [
-                        "Noon - 1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Thursday"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Thursday 9.00 AM TO 10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "1.00 PM - 2.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9 AM"
-                    ]
-                },
-                {
-                    "day": "On",
-                    "time": [
-                        "appointment Tuesday"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12 PM 1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "5 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "10AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "8.00 AM - 9.00 AM"
-                    ]
-                },
-                {
-                    "day": "12.00",
-                    "time": [
-                        "Noon - 1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Thursday"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Thursday 9.00 AM TO 10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "1.00 PM - 2.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 3,
-            "name": "Dr. Tarak Chandra Das",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "4 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.00 PM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "4 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.00 PM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 4,
-            "name": "Dr. Sudipta Pal",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber",
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5.00 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "5.30 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "7.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5.00 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "5.30 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "7.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 5,
-            "name": "Dr. Moumita Maji",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "2 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "8.30 AM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "2 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "8.30 AM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 6,
-            "name": "Dr. Satabhisha Khanra",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 7,
-            "name": "Debosmita Das Chowdhury",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 8,
-            "name": "Dr. Chiranjit Ghosh",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 9,
-            "name": "Dr. Kuntal Malik",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 10,
-            "name": "Dr. Soumen Mondal",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "4.30 PM on appoinment"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "4.30 PM on appoinment"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 11,
-            "name": "Dr. Sotovisa Khanra",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Everyday",
-                    "time": [
-                        "except Tuesday"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Everyday",
-                    "time": [
-                        "except Tuesday"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 12,
-            "name": "Dr. Sumon Podder",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "12.00Noon"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "12.00Noon"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 13,
-            "name": "Dr. Piyali Biswas",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 14,
-            "name": "Dr. Ashesh Moitra",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 15,
-            "name": "Dr. S.N. Laha",
-            "department": "",
-            "chambers": [
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 16,
-            "name": "",
-            "department": "",
-            "chambers": [
-                null
-            ],
-            "weekavailability": [],
-            "defaultavailability": []
-        },
-        {
-            "id": 17,
-            "name": "Dr. Barun Malik",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Inja Pharmacy, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "5 PM - 7 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "7 AM - 9 AM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "4.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "5 PM - 7 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "7 AM - 9 AM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "4.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 18,
-            "name": "Dr. Anirban Sen",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wedneday",
-                    "time": [
-                        "11 AM - 1PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "Morning"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wedneday",
-                    "time": [
-                        "11 AM - 1PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "on appoinment"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "Morning"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 19,
-            "name": "Dr. Koushik Hazra",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 20,
-            "name": "Dr. Anupam Ghosh",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara",
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 21,
-            "name": "Dr. Moinak Mukherjee",
-            "department": "",
-            "chambers": [
-                "Arogya Health Care, Rajbalhat Colony"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 22,
-            "name": "Dr. Kalyan Samanto",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 23,
-            "name": "Dr. Pratap Pakhira",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 24,
-            "name": "Dr. Pratik Adhikary",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Inja Pharmacy, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00AM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00AM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 25,
-            "name": "Dr. Avik Midda",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "9.00 am"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "to Friday 9.00 AM"
-                    ]
-                },
-                {
-                    "day": "4.00",
-                    "time": [
-                        "PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "to Friday"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "9.00 am"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "12.00 Noon"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "to Friday 9.00 AM"
-                    ]
-                },
-                {
-                    "day": "4.00",
-                    "time": [
-                        "PM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "to Friday"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 26,
-            "name": "Dr. Salini Halder",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur "
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 27,
-            "name": "Dr. Mayukh Roy",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.30 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 28,
-            "name": "Dr. Bilkis Khatoon",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesdayday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesdayday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 29,
-            "name": "Dr. Soumya Pal",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 30,
-            "name": "Dr. Avik Medda",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 31,
-            "name": "Dr. S. Guharoy",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "10.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 32,
-            "name": "Dr. P. Adhikary",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 33,
-            "name": "Dr. Ansuman Ghosh",
-            "department": "",
-            "chambers": [
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "7.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "7.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 34,
-            "name": "Dr. Prabir Hazra",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "ALL",
-                    "time": [
-                        "DAY 7 AM - 9 AM"
-                    ]
-                },
-                {
-                    "day": "6",
-                    "time": [
-                        "PM - 8 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "ALL",
-                    "time": [
-                        "DAY 7 AM - 9 AM"
-                    ]
-                },
-                {
-                    "day": "6",
-                    "time": [
-                        "PM - 8 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 35,
-            "name": "Dr. Avijit Hazari",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "On",
-                    "time": [
-                        "Appointment"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "On",
-                    "time": [
-                        "Appointment"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 36,
-            "name": "Dr. Prashanta Roy",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Modern, Jangipara",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "1.30 PM - 1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "9 AM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5 PM"
-                    ]
-                },
-                {
-                    "day": "????",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "1.30 PM - 1.30 PM"
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "9 AM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5 PM"
-                    ]
-                },
-                {
-                    "day": "????",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 37,
-            "name": "Dr. Mujibar Rehaman",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "9 AM - 10 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "9 AM - 10 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 38,
-            "name": "Dr. S.R.Mitra",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "3 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 39,
-            "name": "Dr. Sudripta Mondal",
-            "department": "",
-            "chambers": [
-                "Modern, Jangipara",
-                "Arogya Health Care, Rajbalhat Colony",
-                "Arogya Nursing Home, Champadanga",
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "10AM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "10AM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 40,
-            "name": "Dr. Sanjay Hait",
-            "department": "",
-            "chambers": [
-                "Arogya Health Care, Rajbalhat Colony",
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "4.00PM"
-                    ]
-                },
-                {
-                    "day": "From",
-                    "time": [
-                        "Sunday to Friday"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "4.00PM"
-                    ]
-                },
-                {
-                    "day": "From",
-                    "time": [
-                        "Sunday to Friday"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 41,
-            "name": "Dr. Arumoy Bhuinmali",
-            "department": "",
-            "chambers": [
-                "Arogya Health Care, Rajbalhat Colony",
-                "Arogya Nursing Home, Champadanga",
-                "Inja Pharmacy, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "4.30 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "4.30 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 42,
-            "name": "Dr. Shirshendu Kheto",
-            "department": "",
-            "chambers": [
-                "Arogya Health Care, Rajbalhat Colony",
-                "Arogya Nursing Home, Champadanga",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Everyday",
-                    "time": [
-                        "10.00 AM - 12.00 Noon"
-                    ]
-                },
-                {
-                    "day": "Afternoon",
-                    "time": [
-                        "on appointment"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Friday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                },
-                {
-                    "day": "Everyday",
-                    "time": [
-                        "10.00 AM - 12.00 Noon"
-                    ]
-                },
-                {
-                    "day": "Afternoon",
-                    "time": [
-                        "on appointment"
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "5.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 43,
-            "name": "Dr. Ardhendu Sekhar Pandit",
-            "department": "",
-            "chambers": [
-                "Arogya Health Care, Rajbalhat Colony",
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "11.30 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.30 PM"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "11.30 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 44,
-            "name": "Dr. Mrinal Kanti Saha",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "2.30PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 45,
-            "name": "Dr.Milan Das",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur "
-            ],
-            "weekavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 46,
-            "name": "Dr. Milan Das",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "6.00PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "6.00PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 47,
-            "name": "Dr. Sajal Saha",
-            "department": "",
-            "chambers": [
-                "Hemchandra Medical Hall, Rajbalhat"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "12.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "12.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 48,
-            "name": "Dr. P.K.Sen",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "3.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 49,
-            "name": "Dr. Ashok Khanra",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 am"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "9.00 am"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 50,
-            "name": "Dr. S.N.Azad",
-            "department": "",
-            "chambers": [
-                "Jeevandeep Medical, Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "Wednesay"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        "Wednesay"
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 51,
-            "name": "Dr. TapasDas",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2PM - 3.30 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Sunday",
-                    "time": [
-                        "2PM - 3.30 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 52,
-            "name": "Dr. Kajal Kanti Das",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)",
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "2 PM - 3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Saturday 11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Saturday 11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        "2 PM - 3.30 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Saturday 11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "to Saturday 11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "11.00 AM - 2.00 PM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 53,
-            "name": "Dr. Suhas Das",
-            "department": "",
-            "chambers": [
-                "Health Point Nursing Home (Prabir Hazra)"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12 PM - 2 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "12 PM - 2 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 54,
-            "name": "Dr. Tarun Kumar Samanto",
-            "department": "",
-            "chambers": [
-                "Arogya Nursing Home, Champadanga"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Wenesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Wenesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        "2.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 55,
-            "name": "Dr. Pabitra Biswas",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.00 PM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 56,
-            "name": "Dr. Aniruddha Ghosh",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur",
-                "Upasham Dotors Chamber"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.00 pm"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        "11.00 AM"
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "1.00 pm"
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 57,
-            "name": "Dr. Abhishek Dutta",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Monday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 58,
-            "name": "Dr. Tanmoy Mondal",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Inja Pharmacy, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "10.00 AM Onwards"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "10.00 AM Onwards"
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        "9.00 AM"
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 59,
-            "name": "Dr. Debasish Mishra",
-            "department": "",
-            "chambers": [
-                "Middya Medical Hall Udaynarayanpur ",
-                "Jeevandeep Medical, Udaynarayanpur",
-                "Damodar Doctors Chambers Udaynarayanpur"
-            ],
-            "weekavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ],
-            "defaultavailability": [
-                {
-                    "day": "Tuesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Saturday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Wednesday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Thursday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "Friday",
-                    "time": [
-                        ""
-                    ]
-                },
-                {
-                    "day": "??",
-                    "time": [
-                        ""
-                    ]
-                }
-            ]
+          "day": "Sunday",
+          "time": [
+            "2PM - 4 PM"
+          ]
         }
-    ],
-    "chambers": [
+      ],
+      "defaultavailability": [
         {
-            "id": 1,
-            "name": "Health Point Nursing Home (Prabir Hazra)",
-            "address": "",
-            "phone": [
-                "6295970996"
-            ]
-        },
-        {
-            "id": 2,
-            "name": "Modern, Jangipara",
-            "address": "",
-            "phone": [
-                "03212259444/7384898533/7074689860"
-            ]
-        },
-        {
-            "id": 3,
-            "name": "Arogya Nursing Home, Champadanga",
-            "address": "",
-            "phone": [
-                "(03212)255288/8609004549/50/69/70/9933809190(Wh)"
-            ]
-        },
-        {
-            "id": 4,
-            "name": "Middya Medical Hall Udaynarayanpur ",
-            "address": "",
-            "phone": [
-                "9732404812/9735659942"
-            ]
-        },
-        {
-            "id": 5,
-            "name": "Jeevandeep Medical, Udaynarayanpur",
-            "address": "",
-            "phone": [
-                "9093097523 / 9733585032"
-            ]
-        },
-        {
-            "id": 6,
-            "name": "Inja Pharmacy, Udaynarayanpur",
-            "address": "",
-            "phone": [
-                "6297346388/9083772066"
-            ]
-        },
-        {
-            "id": 7,
-            "name": "Damodar Doctors Chambers Udaynarayanpur",
-            "address": "",
-            "phone": [
-                "9735302996/7001797541(wh)"
-            ]
-        },
-        {
-            "id": 8,
-            "name": "Upasham Dotors Chamber",
-            "address": "",
-            "phone": []
-        },
-        {
-            "id": 9,
-            "name": "Hemchandra Medical Hall, Rajbalhat",
-            "address": "",
-            "phone": [
-                "9732761016/9088628668"
-            ]
-        },
-        {
-            "id": 10,
-            "name": null,
-            "address": "",
-            "phone": []
-        },
-        {
-            "id": 11,
-            "name": "Arogya Health Care, Rajbalhat Colony",
-            "address": "",
-            "phone": [
-                "8293865117/118/9733938740"
-            ]
+          "day": "Sunday",
+          "time": [
+            "2PM - 4 PM"
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dr. Prabhas Das",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Modern, Jangipara",
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "9 AM"
+          ]
+        },
+        {
+          "day": "On",
+          "time": [
+            "appointment Tuesday"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12 PM 1.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "5 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "10AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "8.00 AM - 9.00 AM"
+          ]
+        },
+        {
+          "day": "12.00",
+          "time": [
+            "Noon - 1.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Thursday"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Thursday 9.00 AM TO 10.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "1.00 PM - 2.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "9 AM"
+          ]
+        },
+        {
+          "day": "On",
+          "time": [
+            "appointment Tuesday"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12 PM 1.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "5 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "10AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "8.00 AM - 9.00 AM"
+          ]
+        },
+        {
+          "day": "12.00",
+          "time": [
+            "Noon - 1.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Thursday"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Thursday 9.00 AM TO 10.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "1.00 PM - 2.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Dr. Tarak Chandra Das",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "4 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.00 PM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "4 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.00 PM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "1.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Dr. Sudipta Pal",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber",
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "5.30 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "7.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "5.30 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.30 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "7.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Dr. Moumita Maji",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "2 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "8.30 AM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "2 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "8.30 AM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "2.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Dr. Satabhisha Khanra",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Modern, Jangipara"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Debosmita Das Chowdhury",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Modern, Jangipara"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "10 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "10 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Dr. Chiranjit Ghosh",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Dr. Kuntal Malik",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Dr. Soumen Mondal",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "4.30 PM on appoinment"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "4.30 PM on appoinment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Dr. Sotovisa Khanra",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Everyday",
+          "time": [
+            "except Tuesday"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Everyday",
+          "time": [
+            "except Tuesday"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Dr. Sumon Podder",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "12.00Noon"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "12.00Noon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Dr. Piyali Biswas",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Dr. Ashesh Moitra",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Dr. S.N. Laha",
+      "department": "GYNOCOLOGIST",
+      "chambers": [
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Sunday",
+          "time": [
+            "11.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Sunday",
+          "time": [
+            "11.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "",
+      "department": "",
+      "chambers": [
+        null
+      ],
+      "weekavailability": [],
+      "defaultavailability": []
+    },
+    {
+      "id": 17,
+      "name": "Dr. Barun Malik",
+      "department": "MEDICINE",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Inja Pharmacy, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "5 PM - 7 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "7 AM - 9 AM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "4.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "5 PM - 7 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "7 AM - 9 AM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "4.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Dr. Anirban Sen",
+      "department": "MEDICINE",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wedneday",
+          "time": [
+            "11 AM - 1PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "10.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "Morning"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wedneday",
+          "time": [
+            "11 AM - 1PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "on appoinment"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "10.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "Morning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Dr. Koushik Hazra",
+      "department": "MEDICINE",
+      "chambers": [
+        "Modern, Jangipara"
+      ],
+      "weekavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Dr. Anupam Ghosh",
+      "department": "MEDICINE",
+      "chambers": [
+        "Modern, Jangipara",
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "3 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12.00 Noon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Dr. Moinak Mukherjee",
+      "department": "MEDICINE",
+      "chambers": [
+        "Arogya Health Care, Rajbalhat Colony"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Dr. Kalyan Samanto",
+      "department": "MEDICINE",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "1.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Dr. Pratap Pakhira",
+      "department": "MEDICINE",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "5.00 PM/ Wednesay 5.00 PM/ Thursday 3.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Dr. Pratik Adhikary",
+      "department": "MEDICINE",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Inja Pharmacy, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "9.00AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "9.00AM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "11.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Dr. Avik Midda",
+      "department": "MEDICINE",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "9.00 am"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "12.00 Noon"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "to Friday 9.00 AM"
+          ]
+        },
+        {
+          "day": "4.00",
+          "time": [
+            "PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "to Friday"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "9.00 am"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "12.00 Noon"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "to Friday 9.00 AM"
+          ]
+        },
+        {
+          "day": "4.00",
+          "time": [
+            "PM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "to Friday"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Dr. Salini Halder",
+      "department": "MEDICINE",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur "
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Dr. Mayukh Roy",
+      "department": "MEDICINE",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.30 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Dr. Bilkis Khatoon",
+      "department": "MEDICINE",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesdayday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesdayday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Dr. Soumya Pal",
+      "department": "MEDICINE",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Dr. Avik Medda",
+      "department": "MEDICINE",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Dr. S. Guharoy",
+      "department": "HEART SPECIALIST",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "10.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Dr. P. Adhikary",
+      "department": "MEDICINE",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Dr. Ansuman Ghosh",
+      "department": "MEDICINE",
+      "chambers": [
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "7.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "7.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Dr. Prabir Hazra",
+      "department": "GENERAL PHYSICIAN",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
+        {
+          "day": "ALL",
+          "time": [
+            "DAY 7 AM - 9 AM"
+          ]
+        },
+        {
+          "day": "6",
+          "time": [
+            "PM - 8 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "ALL",
+          "time": [
+            "DAY 7 AM - 9 AM"
+          ]
+        },
+        {
+          "day": "6",
+          "time": [
+            "PM - 8 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Dr. Avijit Hazari",
+      "department": "GENERAL PHYSICIAN",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
+        {
+          "day": "On",
+          "time": [
+            "Appointment"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "On",
+          "time": [
+            "Appointment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Dr. Prashanta Roy",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Modern, Jangipara",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Sunday",
+          "time": [
+            "1.30 PM - 1.30 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "9 AM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5 PM"
+          ]
+        },
+        {
+          "day": "????",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Sunday",
+          "time": [
+            "1.30 PM - 1.30 PM"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "9 AM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5 PM"
+          ]
+        },
+        {
+          "day": "????",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "2.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Dr. Mujibar Rehaman",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Dr. S.R.Mitra",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Modern, Jangipara"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "3 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "3 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Dr. Sudripta Mondal",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Modern, Jangipara",
+        "Arogya Health Care, Rajbalhat Colony",
+        "Arogya Nursing Home, Champadanga",
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "10AM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "10AM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "3.30 PM"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Dr. Sanjay Hait",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Arogya Health Care, Rajbalhat Colony",
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "4.00PM"
+          ]
+        },
+        {
+          "day": "From",
+          "time": [
+            "Sunday to Friday"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "4.00PM"
+          ]
+        },
+        {
+          "day": "From",
+          "time": [
+            "Sunday to Friday"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Dr. Arumoy Bhuinmali",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Arogya Health Care, Rajbalhat Colony",
+        "Arogya Nursing Home, Champadanga",
+        "Inja Pharmacy, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "4.30 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            "4.30 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "1.00 PM"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Dr. Shirshendu Kheto",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Arogya Health Care, Rajbalhat Colony",
+        "Arogya Nursing Home, Champadanga",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Everyday",
+          "time": [
+            "10.00 AM - 12.00 Noon"
+          ]
+        },
+        {
+          "day": "Afternoon",
+          "time": [
+            "on appointment"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Friday",
+          "time": [
+            "3.00 PM"
+          ]
+        },
+        {
+          "day": "Everyday",
+          "time": [
+            "10.00 AM - 12.00 Noon"
+          ]
+        },
+        {
+          "day": "Afternoon",
+          "time": [
+            "on appointment"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "5.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Dr. Ardhendu Sekhar Pandit",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Arogya Health Care, Rajbalhat Colony",
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.30 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            "2.30 PM"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.30 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Dr. Mrinal Kanti Saha",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "2.30PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Dr.Milan Das",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur "
+      ],
+      "weekavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Dr. Milan Das",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "6.00PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "6.00PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Dr. Sajal Saha",
+      "department": "ORTHOPAEDIC",
+      "chambers": [
+        "Hemchandra Medical Hall, Rajbalhat"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "12.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "12.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Dr. P.K.Sen",
+      "department": "OPTHALMOLOGIST",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "3.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "3.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Dr. Ashok Khanra",
+      "department": "OPTHALMOLOGIST",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 am"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "9.00 am"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Dr. S.N.Azad",
+      "department": "OPTHALMOLOGIST",
+      "chambers": [
+        "Jeevandeep Medical, Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "Wednesay"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            "Wednesay"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Dr. TapasDas",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "2PM - 3.30 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Sunday",
+          "time": [
+            "2PM - 3.30 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Dr. Kajal Kanti Das",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "2 PM - 3.30 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Saturday 11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Saturday 11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            "2 PM - 3.30 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Saturday 11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "to Saturday 11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "11.00 AM - 2.00 PM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Dr. Suhas Das",
+      "department": "GENERAL SURGEON",
+      "chambers": [
+        "Health Point Nursing Home (Prabir Hazra)"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12 PM - 2 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "12 PM - 2 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Dr. Tarun Kumar Samanto",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Arogya Nursing Home, Champadanga"
+      ],
+      "weekavailability": [
+        {
+          "day": "Wenesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "2.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Wenesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            "2.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Dr. Pabitra Biswas",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.00 PM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.00 PM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Dr. Aniruddha Ghosh",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur",
+        "Upasham Dotors Chamber"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.00 pm"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "9.00 AM"
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            "11.00 AM"
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "1.00 pm"
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            "9.00 AM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Dr. Abhishek Dutta",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Monday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Dr. Tanmoy Mondal",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Inja Pharmacy, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM Onwards"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "10.00 AM Onwards"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            "9.00 AM"
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Dr. Debasish Mishra",
+      "department": "PEADIATRIC",
+      "chambers": [
+        "Middya Medical Hall Udaynarayanpur ",
+        "Jeevandeep Medical, Udaynarayanpur",
+        "Damodar Doctors Chambers Udaynarayanpur"
+      ],
+      "weekavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ],
+      "defaultavailability": [
+        {
+          "day": "Tuesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Saturday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Thursday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "Friday",
+          "time": [
+            ""
+          ]
+        },
+        {
+          "day": "??",
+          "time": [
+            ""
+          ]
+        }
+      ]
+    }
+  ],
+  "chambers": [
+    {
+      "id": 1,
+      "name": "Health Point Nursing Home (Prabir Hazra)",
+      "address": "",
+      "phone": [
+        "6295970996"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Modern, Jangipara",
+      "address": "",
+      "phone": [
+        "03212259444/7384898533/7074689860"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Arogya Nursing Home, Champadanga",
+      "address": "",
+      "phone": [
+        "(03212)255288/8609004549/50/69/70/9933809190(Wh)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Middya Medical Hall Udaynarayanpur ",
+      "address": "",
+      "phone": [
+        "9732404812/9735659942"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Jeevandeep Medical, Udaynarayanpur",
+      "address": "",
+      "phone": [
+        "9093097523 / 9733585032"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Inja Pharmacy, Udaynarayanpur",
+      "address": "",
+      "phone": [
+        "6297346388/9083772066"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Damodar Doctors Chambers Udaynarayanpur",
+      "address": "",
+      "phone": [
+        "9735302996/7001797541(wh)"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Upasham Dotors Chamber",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 9,
+      "name": "Hemchandra Medical Hall, Rajbalhat",
+      "address": "",
+      "phone": [
+        "9732761016/9088628668"
+      ]
+    },
+    {
+      "id": 10,
+      "name": null,
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 11,
+      "name": "Arogya Health Care, Rajbalhat Colony",
+      "address": "",
+      "phone": [
+        "8293865117/118/9733938740"
+      ]
+    }
+  ]
 }
