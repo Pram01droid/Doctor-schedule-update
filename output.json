@@ -31,20 +31,228 @@
       "name": "Dr. Prabhas Das",
       "department": "GYNOCOLOGIST",
       "chambers": [
-        "Health Point Nursing Home (Prabir Hazra)",
-        "Modern, Jangipara",
+        "Chatterjee Medical, Dilakash",
         "Middya Medical Hall Udaynarayanpur ",
         "Jeevandeep Medical, Udaynarayanpur",
         "Inja Pharmacy, Udaynarayanpur",
         "Damodar Doctors Chambers Udaynarayanpur",
-        "Upasham Dotors Chamber"
+        "Upasham Dotors Chamber",
+        "Palash Medical, Udaynarayanpur",
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Modern, Jangipara",
+        "Dighirghat Home Chamber (Dr. Prabhas Das)",
+        "Bijaylakshmi Medical Shop, 24pur",
+        "Mangala Medical, Jayanagar",
+        "Sarada Medical, Penro",
+        "Sheela Medical, Pancharul",
+        "Suswastha Clinic, Rajapur",
+        "Maa Medical, Kanupat"
       ],
       "weekavailability": [
+        {
+          "chamber": "Chatterjee Medical, Dilakash",
+          "day": "Thursday",
+          "time": [
+            "4 PM - 5 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Monday",
           "time": [
-            "9 AM"
+            "On appointment"
           ]
         },
         {
@@ -56,196 +264,371 @@
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Wednesday",
+          "time": [
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Thursday",
           "time": [
-            "12 PM 1.30 PM"
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Friday",
+          "time": [
+            "On appointment"
           ]
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Saturday",
           "time": [
-            "12 PM 1.30 PM"
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Sunday",
+          "time": [
+            "On appointment"
           ]
         },
         {
           "chamber": "Modern, Jangipara",
           "day": "Wednesday",
           "time": [
-            "5 PM"
+            "4 PM - 5 PM"
           ]
         },
         {
           "chamber": "Modern, Jangipara",
           "day": "Sunday",
           "time": [
-            "10AM"
+            "10 AM - 11 AM"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Monday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Tuesday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Wednesday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Thursday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Friday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Saturday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Sunday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Bijaylakshmi Medical Shop, 24pur",
           "day": "Monday",
           "time": [
-            "9.00 AM"
+            "3 PM - 4 PM"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "chamber": "Mangala Medical, Jayanagar",
           "day": "Tuesday",
           "time": [
-            "9.00 AM"
+            "4 PM - 5 PM"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
-          "day": "Wednesday",
-          "time": [
-            "9.00 AM"
-          ]
-        },
-        {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
-          "day": "Thursday",
-          "time": [
-            "9.00 AM"
-          ]
-        },
-        {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
-          "day": "Monday",
-          "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
-          ]
-        },
-        {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "chamber": "Sarada Medical, Penro",
           "day": "Tuesday",
           "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
+            "5 PM - 6 PM"
           ]
         },
         {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
-          "day": "Thursday",
-          "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
-          ]
-        },
-        {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Monday",
-          "time": [
-            ""
-          ]
-        },
-        {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "chamber": "Sheela Medical, Pancharul",
           "day": "Tuesday",
           "time": [
-            ""
+            "3:30 PM - 4 PM"
           ]
         },
         {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Wednesday",
+          "chamber": "Suswastha Clinic, Rajapur",
+          "day": "Saturday",
           "time": [
-            ""
+            "3 PM - 3:30 PM"
           ]
         },
         {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Thursday",
+          "chamber": "Maa Medical, Kanupat",
+          "day": "Saturday",
           "time": [
-            ""
+            "3:30 PM - 4:30 PM"
           ]
         },
         {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Monday",
+          "chamber": "Mangala Medical, Jayanagar",
+          "day": "Saturday",
           "time": [
-            "9.00 AM - 10.00 AM"
+            "4:30 PM - 5 PM"
           ]
         },
         {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Tuesday",
+          "chamber": "Sarada Medical, Penro",
+          "day": "Saturday",
           "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Wednesday",
-          "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Thursday",
-          "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Monday",
-          "time": [
-            "1.00 PM - 2.00 PM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Tuesday",
-          "time": [
-            "1.00 PM - 2.00 PM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Thursday",
-          "time": [
-            "1.00 PM - 2.00 PM"
+            "5 PM - 6 PM"
           ]
         }
       ],
       "defaultavailability": [
         {
+          "chamber": "Chatterjee Medical, Dilakash",
+          "day": "Thursday",
+          "time": [
+            "4 PM - 5 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Upasham Dotors Chamber",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Monday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Wednesday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
+          "chamber": "Palash Medical, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "9 AM - 10 AM",
+            "12 PM - 1 PM"
+          ]
+        },
+        {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Monday",
           "time": [
-            "9 AM"
+            "On appointment"
           ]
         },
         {
@@ -257,187 +640,163 @@
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Wednesday",
+          "time": [
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Thursday",
           "time": [
-            "12 PM 1.30 PM"
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Friday",
+          "time": [
+            "On appointment"
           ]
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Saturday",
           "time": [
-            "12 PM 1.30 PM"
+            "On appointment"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Sunday",
+          "time": [
+            "On appointment"
           ]
         },
         {
           "chamber": "Modern, Jangipara",
           "day": "Wednesday",
           "time": [
-            "5 PM"
+            "4 PM - 5 PM"
           ]
         },
         {
           "chamber": "Modern, Jangipara",
           "day": "Sunday",
           "time": [
-            "10AM"
+            "10 AM - 11 AM"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Monday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Tuesday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Wednesday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Middya Medical Hall Udaynarayanpur ",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
           "day": "Thursday",
           "time": [
-            "9.00 AM"
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Friday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Saturday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+          "day": "Sunday",
+          "time": [
+            "8 AM - 9 AM",
+            "Evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Bijaylakshmi Medical Shop, 24pur",
           "day": "Monday",
           "time": [
-            "9.00 AM"
+            "3 PM - 4 PM"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
+          "chamber": "Mangala Medical, Jayanagar",
           "day": "Tuesday",
           "time": [
-            "9.00 AM"
+            "4 PM - 5 PM"
           ]
         },
         {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
-          "day": "Wednesday",
-          "time": [
-            "9.00 AM"
-          ]
-        },
-        {
-          "chamber": "Jeevandeep Medical, Udaynarayanpur",
-          "day": "Thursday",
-          "time": [
-            "9.00 AM"
-          ]
-        },
-        {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
-          "day": "Monday",
-          "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
-          ]
-        },
-        {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
+          "chamber": "Sarada Medical, Penro",
           "day": "Tuesday",
           "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
+            "5 PM - 6 PM"
           ]
         },
         {
-          "chamber": "Inja Pharmacy, Udaynarayanpur",
-          "day": "Thursday",
-          "time": [
-            "8.00 AM - 9.00 AM",
-            "12.00 Noon - 1.00 PM"
-          ]
-        },
-        {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Monday",
-          "time": [
-            ""
-          ]
-        },
-        {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
+          "chamber": "Sheela Medical, Pancharul",
           "day": "Tuesday",
           "time": [
-            ""
+            "3:30 PM - 4 PM"
           ]
         },
         {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Wednesday",
+          "chamber": "Suswastha Clinic, Rajapur",
+          "day": "Saturday",
           "time": [
-            ""
+            "3 PM - 3:30 PM"
           ]
         },
         {
-          "chamber": "Damodar Doctors Chambers Udaynarayanpur",
-          "day": "Thursday",
+          "chamber": "Maa Medical, Kanupat",
+          "day": "Saturday",
           "time": [
-            ""
+            "3:30 PM - 4:30 PM"
           ]
         },
         {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Monday",
+          "chamber": "Mangala Medical, Jayanagar",
+          "day": "Saturday",
           "time": [
-            "9.00 AM - 10.00 AM"
+            "4:30 PM - 5 PM"
           ]
         },
         {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Tuesday",
+          "chamber": "Sarada Medical, Penro",
+          "day": "Saturday",
           "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Wednesday",
-          "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Thursday",
-          "time": [
-            "9.00 AM - 10.00 AM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Monday",
-          "time": [
-            "1.00 PM - 2.00 PM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Tuesday",
-          "time": [
-            "1.00 PM - 2.00 PM"
-          ]
-        },
-        {
-          "chamber": "Upasham Dotors Chamber",
-          "day": "Thursday",
-          "time": [
-            "1.00 PM - 2.00 PM"
+            "5 PM - 6 PM"
           ]
         }
       ]
@@ -1503,7 +1862,8 @@
         "Jeevandeep Medical, Udaynarayanpur",
         "Inja Pharmacy, Udaynarayanpur",
         "Damodar Doctors Chambers Udaynarayanpur",
-        "Upasham Dotors Chamber"
+        "Upasham Dotors Chamber",
+        "Dighirghat Home Chamber (Dr. Anirban Sen)"
       ],
       "weekavailability": [
         {
@@ -1581,6 +1941,13 @@
           "day": "Thursday",
           "time": [
             "Morning"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Anirban Sen)",
+          "day": "Wednesday",
+          "time": [
+            "6 PM - 9 PM"
           ]
         }
       ],
@@ -1660,6 +2027,13 @@
           "day": "Thursday",
           "time": [
             "Morning"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Anirban Sen)",
+          "day": "Wednesday",
+          "time": [
+            "6 PM - 9 PM"
           ]
         }
       ]
@@ -3896,40 +4270,140 @@
     },
     {
       "id": 51,
-      "name": "Dr. TapasDas",
+      "name": "Dr. Tapas Das",
       "department": "PEADIATRIC",
       "chambers": [
-        "Health Point Nursing Home (Prabir Hazra)"
+        "Health Point Nursing Home (Prabir Hazra)",
+        "Dighirghat Home Chamber (Dr. Tapas Das)",
+        "Seba Sadan Nursing Home, Udaynarayanpur"
       ],
       "weekavailability": [
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Tuesday",
+          "time": [
+            "Afternoon/evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Thursday",
           "time": [
-            "2PM - 3.30 PM"
+            "Afternoon/evening (on appointment)"
           ]
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Sunday",
           "time": [
-            "2PM - 3.30 PM"
+            "Afternoon/evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Tuesday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Thursday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Sunday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "3 PM - 6 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "3 PM - 6 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Sunday",
+          "time": [
+            "3 PM - 6 PM"
           ]
         }
       ],
       "defaultavailability": [
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
+          "day": "Tuesday",
+          "time": [
+            "Afternoon/evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Thursday",
           "time": [
-            "2PM - 3.30 PM"
+            "Afternoon/evening (on appointment)"
           ]
         },
         {
           "chamber": "Health Point Nursing Home (Prabir Hazra)",
           "day": "Sunday",
           "time": [
-            "2PM - 3.30 PM"
+            "Afternoon/evening (on appointment)"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Tuesday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Thursday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Dighirghat Home Chamber (Dr. Tapas Das)",
+          "day": "Sunday",
+          "time": [
+            "7 PM - 8:30 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Tuesday",
+          "time": [
+            "3 PM - 6 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Thursday",
+          "time": [
+            "3 PM - 6 PM"
+          ]
+        },
+        {
+          "chamber": "Seba Sadan Nursing Home, Udaynarayanpur",
+          "day": "Sunday",
+          "time": [
+            "3 PM - 6 PM"
           ]
         }
       ]
@@ -5164,6 +5638,80 @@
       "phone": [
         "8293865117/118/9733938740"
       ]
+    },
+    {
+      "id": 12,
+      "name": "Chatterjee Medical, Dilakash",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 13,
+      "name": "Palash Medical, Udaynarayanpur",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 14,
+      "name": "Dighirghat Home Chamber (Dr. Prabhas Das)",
+      "address": "",
+      "phone": [
+        "7477880082"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Bijaylakshmi Medical Shop, 24pur",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 16,
+      "name": "Mangala Medical, Jayanagar",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 17,
+      "name": "Sarada Medical, Penro",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 18,
+      "name": "Sheela Medical, Pancharul",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 19,
+      "name": "Suswastha Clinic, Rajapur",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 20,
+      "name": "Maa Medical, Kanupat",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 21,
+      "name": "Dighirghat Home Chamber (Dr. Anirban Sen)",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 22,
+      "name": "Dighirghat Home Chamber (Dr. Tapas Das)",
+      "address": "",
+      "phone": []
+    },
+    {
+      "id": 23,
+      "name": "Seba Sadan Nursing Home, Udaynarayanpur",
+      "address": "",
+      "phone": []
     }
   ],
   "lastReset": "2026-12-09T15:32:30"
